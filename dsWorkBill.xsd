@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsWorkBill" targetNamespace="http://tempuri.org/dsWorkBill.xsd" xmlns:mstns="http://tempuri.org/dsWorkBill.xsd" xmlns="http://tempuri.org/dsWorkBill.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection ConnectionStringObject="Data Source=SOLUTION10\SQLEXPRESS;Initial Catalog=DailyEntry;User ID=sa;Password=123456" IsAppSettingsProperty="false" Modifier="Assembly" Name="solution10\sqlexpress.DailyEntry.dbo" ParameterPrefix="@" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vw_workBillTableAdapter" GeneratorDataComponentClassName="vw_workBillTableAdapter" Name="vw_workBill" UserDataComponentName="vw_workBillTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="solution10\sqlexpress.DailyEntry.dbo" DbObjectName="DailyEntry.dbo.vw_workBill" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT bill_id, bill_name, name, mobile, [work], total_amount, received_amount, balance_amount FROM dbo.vw_workBill</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="bill_id" DataSetColumn="bill_id" />
+              <Mapping SourceColumn="bill_name" DataSetColumn="bill_name" />
+              <Mapping SourceColumn="name" DataSetColumn="name" />
+              <Mapping SourceColumn="mobile" DataSetColumn="mobile" />
+              <Mapping SourceColumn="work" DataSetColumn="work" />
+              <Mapping SourceColumn="total_amount" DataSetColumn="total_amount" />
+              <Mapping SourceColumn="received_amount" DataSetColumn="received_amount" />
+              <Mapping SourceColumn="balance_amount" DataSetColumn="balance_amount" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsWorkBill" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_DataSetName="dsWorkBill" msprop:Generator_UserDSName="dsWorkBill">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vw_workBill" msprop:Generator_TableClassName="vw_workBillDataTable" msprop:Generator_TableVarName="tablevw_workBill" msprop:Generator_TablePropName="vw_workBill" msprop:Generator_RowDeletingName="vw_workBillRowDeleting" msprop:Generator_RowChangingName="vw_workBillRowChanging" msprop:Generator_RowEvHandlerName="vw_workBillRowChangeEventHandler" msprop:Generator_RowDeletedName="vw_workBillRowDeleted" msprop:Generator_UserTableName="vw_workBill" msprop:Generator_RowChangedName="vw_workBillRowChanged" msprop:Generator_RowEvArgName="vw_workBillRowChangeEvent" msprop:Generator_RowClassName="vw_workBillRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="bill_id" msprop:Generator_ColumnVarNameInTable="columnbill_id" msprop:Generator_ColumnPropNameInRow="bill_id" msprop:Generator_ColumnPropNameInTable="bill_idColumn" msprop:Generator_UserColumnName="bill_id" type="xs:long" />
+              <xs:element name="bill_name" msprop:Generator_ColumnVarNameInTable="columnbill_name" msprop:Generator_ColumnPropNameInRow="bill_name" msprop:Generator_ColumnPropNameInTable="bill_nameColumn" msprop:Generator_UserColumnName="bill_name">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="name" msprop:Generator_ColumnVarNameInTable="columnname" msprop:Generator_ColumnPropNameInRow="name" msprop:Generator_ColumnPropNameInTable="nameColumn" msprop:Generator_UserColumnName="name" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="225" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="mobile" msprop:Generator_ColumnVarNameInTable="columnmobile" msprop:Generator_ColumnPropNameInRow="mobile" msprop:Generator_ColumnPropNameInTable="mobileColumn" msprop:Generator_UserColumnName="mobile" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="work" msprop:Generator_ColumnVarNameInTable="columnwork" msprop:Generator_ColumnPropNameInRow="work" msprop:Generator_ColumnPropNameInTable="workColumn" msprop:Generator_UserColumnName="work" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="total_amount" msprop:Generator_ColumnVarNameInTable="columntotal_amount" msprop:Generator_ColumnPropNameInRow="total_amount" msprop:Generator_ColumnPropNameInTable="total_amountColumn" msprop:Generator_UserColumnName="total_amount" type="xs:decimal" minOccurs="0" />
+              <xs:element name="received_amount" msprop:Generator_ColumnVarNameInTable="columnreceived_amount" msprop:Generator_ColumnPropNameInRow="received_amount" msprop:Generator_ColumnPropNameInTable="received_amountColumn" msprop:Generator_UserColumnName="received_amount" type="xs:decimal" minOccurs="0" />
+              <xs:element name="balance_amount" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnbalance_amount" msprop:Generator_ColumnPropNameInRow="balance_amount" msprop:Generator_ColumnPropNameInTable="balance_amountColumn" msprop:Generator_UserColumnName="balance_amount" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:vw_workBill" />
+      <xs:field xpath="mstns:bill_id" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

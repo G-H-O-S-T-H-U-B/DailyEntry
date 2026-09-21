@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsCustomerBill" targetNamespace="http://tempuri.org/dsCustomerBill.xsd" xmlns:mstns="http://tempuri.org/dsCustomerBill.xsd" xmlns="http://tempuri.org/dsCustomerBill.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection ConnectionStringObject="Data Source=.\SQLEXPRESS;Initial Catalog=DailyEntry;Integrated Security=True;TrustServerCertificate=True" IsAppSettingsProperty="false" Modifier="Assembly" Name="desktop-32611li\sqlexpress.DailyEntry.dbo" ParameterPrefix="@" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vw_customerBillTableAdapter" GeneratorDataComponentClassName="vw_customerBillTableAdapter" Name="vw_customerBill" UserDataComponentName="vw_customerBillTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="desktop-32611li\sqlexpress.DailyEntry.dbo" DbObjectName="DailyEntry.dbo.vw_customerBill" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT bill_id, bill_name, customer_id, name, mobile, [work], total_amount, received_amount, balance_amount FROM dbo.vw_customerBill</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="bill_id" DataSetColumn="bill_id" />
+              <Mapping SourceColumn="bill_name" DataSetColumn="bill_name" />
+              <Mapping SourceColumn="customer_id" DataSetColumn="customer_id" />
+              <Mapping SourceColumn="name" DataSetColumn="name" />
+              <Mapping SourceColumn="mobile" DataSetColumn="mobile" />
+              <Mapping SourceColumn="work" DataSetColumn="work" />
+              <Mapping SourceColumn="total_amount" DataSetColumn="total_amount" />
+              <Mapping SourceColumn="received_amount" DataSetColumn="received_amount" />
+              <Mapping SourceColumn="balance_amount" DataSetColumn="balance_amount" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsCustomerBill" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_UserDSName="dsCustomerBill" msprop:Generator_DataSetName="dsCustomerBill">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vw_customerBill" msprop:Generator_RowEvHandlerName="vw_customerBillRowChangeEventHandler" msprop:Generator_RowDeletedName="vw_customerBillRowDeleted" msprop:Generator_RowDeletingName="vw_customerBillRowDeleting" msprop:Generator_RowEvArgName="vw_customerBillRowChangeEvent" msprop:Generator_TablePropName="vw_customerBill" msprop:Generator_RowChangedName="vw_customerBillRowChanged" msprop:Generator_RowChangingName="vw_customerBillRowChanging" msprop:Generator_TableClassName="vw_customerBillDataTable" msprop:Generator_RowClassName="vw_customerBillRow" msprop:Generator_TableVarName="tablevw_customerBill" msprop:Generator_UserTableName="vw_customerBill">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="bill_id" msprop:Generator_ColumnPropNameInRow="bill_id" msprop:Generator_ColumnPropNameInTable="bill_idColumn" msprop:Generator_ColumnVarNameInTable="columnbill_id" msprop:Generator_UserColumnName="bill_id" type="xs:long" />
+              <xs:element name="bill_name" msprop:Generator_ColumnPropNameInRow="bill_name" msprop:Generator_ColumnPropNameInTable="bill_nameColumn" msprop:Generator_ColumnVarNameInTable="columnbill_name" msprop:Generator_UserColumnName="bill_name">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="customer_id" msprop:Generator_ColumnPropNameInRow="customer_id" msprop:Generator_ColumnPropNameInTable="customer_idColumn" msprop:Generator_ColumnVarNameInTable="columncustomer_id" msprop:Generator_UserColumnName="customer_id" type="xs:long" />
+              <xs:element name="name" msprop:Generator_ColumnPropNameInRow="name" msprop:Generator_ColumnPropNameInTable="nameColumn" msprop:Generator_ColumnVarNameInTable="columnname" msprop:Generator_UserColumnName="name" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="225" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="mobile" msprop:Generator_ColumnPropNameInRow="mobile" msprop:Generator_ColumnPropNameInTable="mobileColumn" msprop:Generator_ColumnVarNameInTable="columnmobile" msprop:Generator_UserColumnName="mobile" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="work" msprop:Generator_ColumnPropNameInRow="work" msprop:Generator_ColumnPropNameInTable="workColumn" msprop:Generator_ColumnVarNameInTable="columnwork" msprop:Generator_UserColumnName="work" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="255" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="total_amount" msprop:Generator_ColumnPropNameInRow="total_amount" msprop:Generator_ColumnPropNameInTable="total_amountColumn" msprop:Generator_ColumnVarNameInTable="columntotal_amount" msprop:Generator_UserColumnName="total_amount" type="xs:decimal" minOccurs="0" />
+              <xs:element name="received_amount" msprop:Generator_ColumnPropNameInRow="received_amount" msprop:Generator_ColumnPropNameInTable="received_amountColumn" msprop:Generator_ColumnVarNameInTable="columnreceived_amount" msprop:Generator_UserColumnName="received_amount" type="xs:decimal" minOccurs="0" />
+              <xs:element name="balance_amount" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="balance_amount" msprop:Generator_ColumnPropNameInTable="balance_amountColumn" msprop:Generator_ColumnVarNameInTable="columnbalance_amount" msprop:Generator_UserColumnName="balance_amount" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:vw_customerBill" />
+      <xs:field xpath="mstns:customer_id" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>

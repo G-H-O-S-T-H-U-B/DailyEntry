@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsDailyPL" targetNamespace="http://tempuri.org/dsDailyPL.xsd" xmlns:mstns="http://tempuri.org/dsDailyPL.xsd" xmlns="http://tempuri.org/dsDailyPL.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Web.config" AppSettingsPropertyName="DailyEntryConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="DailyEntryConnectionString (Web.config)" ParameterPrefix="@" PropertyReference="AppConfig.System.Configuration.ConfigurationManager.0.ConnectionStrings.DailyEntryConnectionString.ConnectionString" Provider="Microsoft.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="vw_DailyPLTableAdapter" GeneratorDataComponentClassName="vw_DailyPLTableAdapter" Name="vw_DailyPL" UserDataComponentName="vw_DailyPLTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="DailyEntryConnectionString (Web.config)" DbObjectName="DailyEntry.dbo.vw_DailyPL" DbObjectType="View" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="false">
+                    <CommandText>SELECT source_type, balance_amount, description_or_name, amount, detail_or_work, date FROM dbo.vw_DailyPL</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="source_type" DataSetColumn="source_type" />
+              <Mapping SourceColumn="balance_amount" DataSetColumn="balance_amount" />
+              <Mapping SourceColumn="description_or_name" DataSetColumn="description_or_name" />
+              <Mapping SourceColumn="amount" DataSetColumn="amount" />
+              <Mapping SourceColumn="detail_or_work" DataSetColumn="detail_or_work" />
+              <Mapping SourceColumn="date" DataSetColumn="date" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsDailyPL" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="True" msprop:Generator_UserDSName="dsDailyPL" msprop:Generator_DataSetName="dsDailyPL">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="vw_DailyPL" msprop:Generator_RowEvHandlerName="vw_DailyPLRowChangeEventHandler" msprop:Generator_RowDeletedName="vw_DailyPLRowDeleted" msprop:Generator_RowDeletingName="vw_DailyPLRowDeleting" msprop:Generator_RowEvArgName="vw_DailyPLRowChangeEvent" msprop:Generator_TablePropName="vw_DailyPL" msprop:Generator_RowChangedName="vw_DailyPLRowChanged" msprop:Generator_RowChangingName="vw_DailyPLRowChanging" msprop:Generator_TableClassName="vw_DailyPLDataTable" msprop:Generator_RowClassName="vw_DailyPLRow" msprop:Generator_TableVarName="tablevw_DailyPL" msprop:Generator_UserTableName="vw_DailyPL">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="source_type" msprop:Generator_ColumnPropNameInRow="source_type" msprop:Generator_ColumnPropNameInTable="source_typeColumn" msprop:Generator_ColumnVarNameInTable="columnsource_type" msprop:Generator_UserColumnName="source_type">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="7" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="balance_amount" msprop:Generator_ColumnPropNameInRow="balance_amount" msprop:Generator_ColumnPropNameInTable="balance_amountColumn" msprop:Generator_ColumnVarNameInTable="columnbalance_amount" msprop:Generator_UserColumnName="balance_amount" type="xs:decimal" minOccurs="0" />
+              <xs:element name="description_or_name" msprop:Generator_ColumnPropNameInRow="description_or_name" msprop:Generator_ColumnPropNameInTable="description_or_nameColumn" msprop:Generator_ColumnVarNameInTable="columndescription_or_name" msprop:Generator_UserColumnName="description_or_name" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="amount" msprop:Generator_ColumnPropNameInRow="amount" msprop:Generator_ColumnPropNameInTable="amountColumn" msprop:Generator_ColumnVarNameInTable="columnamount" msprop:Generator_UserColumnName="amount" type="xs:decimal" minOccurs="0" />
+              <xs:element name="detail_or_work" msprop:Generator_ColumnPropNameInRow="detail_or_work" msprop:Generator_ColumnPropNameInTable="detail_or_workColumn" msprop:Generator_ColumnVarNameInTable="columndetail_or_work" msprop:Generator_UserColumnName="detail_or_work" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="2147483647" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="date" msprop:Generator_ColumnPropNameInRow="date" msprop:Generator_ColumnPropNameInTable="dateColumn" msprop:Generator_ColumnVarNameInTable="columndate" msprop:Generator_UserColumnName="date" type="xs:dateTime" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,218 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- https://go.microsoft.com/fwlink/?LinkID=208121. -->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>C:\Users\Aamir\Desktop</_PublishTargetUrl>
+    <History>True|2026-06-14T09:54:43.9150328Z||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="assets/files/bootstrap.css">
+      <publishTime>03/01/2026 14:51:02</publishTime>
+    </File>
+    <File Include="assets/files/jq.js">
+      <publishTime>03/01/2026 14:51:02</publishTime>
+    </File>
+    <File Include="assets/img/ALPHA.jpg">
+      <publishTime>03/01/2026 14:51:03</publishTime>
+    </File>
+    <File Include="bin/Dokaan.dll">
+      <publishTime>06/14/2026 15:24:42</publishTime>
+    </File>
+    <File Include="bin/Dokaan.pdb">
+      <publishTime>06/14/2026 15:24:42</publishTime>
+    </File>
+    <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
+      <publishTime>03/01/2026 14:51:05</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe">
+      <publishTime>03/01/2026 14:51:05</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe.config">
+      <publishTime>03/01/2026 14:51:05</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.rsp">
+      <publishTime>03/01/2026 14:51:05</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.exe">
+      <publishTime>03/01/2026 14:51:05</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.exe.config">
+      <publishTime>03/01/2026 14:51:05</publishTime>
+    </File>
+    <File Include="bin/roslyn/csi.rsp">
+      <publishTime>03/01/2026 14:51:05</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
+      <publishTime>03/01/2026 14:51:05</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
+      <publishTime>03/01/2026 14:51:05</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.Scripting.dll">
+      <publishTime>03/01/2026 14:51:05</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
+      <publishTime>03/01/2026 14:51:05</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.Scripting.dll">
+      <publishTime>03/01/2026 14:51:05</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.amd64.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.DiaSymReader.Native.x86.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Managed.Core.targets">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Win32.Primitives.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.AppContext.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Collections.Immutable.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Console.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Diagnostics.DiagnosticSource.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Diagnostics.FileVersionInfo.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Diagnostics.StackTrace.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Globalization.Calendars.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.Compression.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.Compression.ZipFile.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.FileSystem.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.IO.FileSystem.Primitives.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Net.Http.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Net.Sockets.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Reflection.Metadata.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Runtime.InteropServices.RuntimeInformation.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.Algorithms.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.Encoding.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.Primitives.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Security.Cryptography.X509Certificates.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Text.Encoding.CodePages.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Threading.Tasks.Extensions.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.ValueTuple.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.ReaderWriter.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.XmlDocument.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.XPath.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Xml.XPath.XDocument.dll">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe.config">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.rsp">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe.config">
+      <publishTime>03/01/2026 14:51:06</publishTime>
+    </File>
+    <File Include="forms/addWork.aspx">
+      <publishTime>06/14/2026 13:42:31</publishTime>
+    </File>
+    <File Include="forms/Dashboard.aspx">
+      <publishTime>06/14/2026 13:42:31</publishTime>
+    </File>
+    <File Include="forms/default.aspx">
+      <publishTime>06/14/2026 13:42:31</publishTime>
+    </File>
+    <File Include="forms/doneWork.aspx">
+      <publishTime>06/14/2026 13:42:31</publishTime>
+    </File>
+    <File Include="forms/frmAddWork.aspx">
+      <publishTime>06/14/2026 13:42:31</publishTime>
+    </File>
+    <File Include="forms/frmExpense.aspx">
+      <publishTime>06/14/2026 13:42:31</publishTime>
+    </File>
+    <File Include="forms/frmWorkEntry.aspx">
+      <publishTime>06/14/2026 15:05:25</publishTime>
+    </File>
+    <File Include="forms/mst.Master">
+      <publishTime>06/14/2026 15:02:10</publishTime>
+    </File>
+    <File Include="forms/pendingWork.aspx">
+      <publishTime>06/14/2026 13:42:32</publishTime>
+    </File>
+    <File Include="forms/proccessWork.aspx">
+      <publishTime>06/14/2026 13:42:32</publishTime>
+    </File>
+    <File Include="forms/queryWork.aspx">
+      <publishTime>06/14/2026 13:42:32</publishTime>
+    </File>
+    <File Include="forms/rejectWork.aspx">
+      <publishTime>06/14/2026 13:42:32</publishTime>
+    </File>
+    <File Include="forms/workEntry.aspx">
+      <publishTime>06/14/2026 13:42:32</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>06/14/2026 15:24:43</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

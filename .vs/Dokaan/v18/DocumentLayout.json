@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Aamir\\Desktop\\Zayd\\Projects\\Dokaan\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|c:\\users\\aamir\\desktop\\zayd\\projects\\dokaan\\forms\\workentry.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|solutionrelative:forms\\workentry.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|c:\\users\\aamir\\desktop\\zayd\\projects\\dokaan\\forms\\workentry.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|solutionrelative:forms\\workentry.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "workEntry.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\Aamir\\Desktop\\Zayd\\Projects\\Dokaan\\forms\\workEntry.aspx.cs",
+              "RelativeDocumentMoniker": "forms\\workEntry.aspx.cs",
+              "ToolTip": "C:\\Users\\Aamir\\Desktop\\Zayd\\Projects\\Dokaan\\forms\\workEntry.aspx.cs",
+              "RelativeToolTip": "forms\\workEntry.aspx.cs",
+              "ViewState": "AgIAAMAAAAAAAAAAAADgv90AAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-20T15:35:55.189Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "workEntry.aspx",
+              "DocumentMoniker": "C:\\Users\\Aamir\\Desktop\\Zayd\\Projects\\Dokaan\\forms\\workEntry.aspx",
+              "RelativeDocumentMoniker": "forms\\workEntry.aspx",
+              "ToolTip": "C:\\Users\\Aamir\\Desktop\\Zayd\\Projects\\Dokaan\\forms\\workEntry.aspx",
+              "RelativeToolTip": "forms\\workEntry.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-09-20T15:33:19.899Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

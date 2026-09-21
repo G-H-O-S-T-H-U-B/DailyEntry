@@ -1,0 +1,133 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|c:\\users\\aamir\\desktop\\zayd\\project\\dokaan\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|solutionrelative:web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\commanclass\\helperclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|solutionrelative:commanclass\\helperclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\forms\\workentry.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|solutionrelative:forms\\workentry.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\commanclass\\commancode.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|solutionrelative:commanclass\\commancode.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\forms\\workentry.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|solutionrelative:forms\\workentry.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\forms\\frmworkentry.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|solutionrelative:forms\\frmworkentry.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\forms\\frmworkentry.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
+      "RelativeMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|solutionrelative:forms\\frmworkentry.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\Web.config",
+              "RelativeDocumentMoniker": "Web.config",
+              "ToolTip": "C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\Web.config",
+              "RelativeToolTip": "Web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-05-23T05:54:20.947Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "helperClass.cs",
+              "DocumentMoniker": "C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\commanClass\\helperClass.cs",
+              "RelativeDocumentMoniker": "commanClass\\helperClass.cs",
+              "ToolTip": "C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\commanClass\\helperClass.cs",
+              "RelativeToolTip": "commanClass\\helperClass.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAIAAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T05:29:46.208Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "commanCode.cs",
+              "DocumentMoniker": "C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\commanClass\\commanCode.cs",
+              "RelativeDocumentMoniker": "commanClass\\commanCode.cs",
+              "ToolTip": "C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\commanClass\\commanCode.cs",
+              "RelativeToolTip": "commanClass\\commanCode.cs",
+              "ViewState": "AgIAAMMAAAAAAAAAAAAqwIoAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-23T05:28:25.495Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "workEntry.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\forms\\workEntry.aspx.cs",
+              "RelativeDocumentMoniker": "forms\\workEntry.aspx.cs",
+              "ToolTip": "C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\forms\\workEntry.aspx.cs",
+              "RelativeToolTip": "forms\\workEntry.aspx.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAAAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-21T03:56:15.166Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "workEntry.aspx",
+              "DocumentMoniker": "C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\forms\\workEntry.aspx",
+              "RelativeDocumentMoniker": "forms\\workEntry.aspx",
+              "ToolTip": "C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\forms\\workEntry.aspx",
+              "RelativeToolTip": "forms\\workEntry.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-05-21T02:59:42.414Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "frmWorkEntry.aspx",
+              "DocumentMoniker": "C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\forms\\frmWorkEntry.aspx",
+              "RelativeDocumentMoniker": "forms\\frmWorkEntry.aspx",
+              "ToolTip": "C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\forms\\frmWorkEntry.aspx",
+              "RelativeToolTip": "forms\\frmWorkEntry.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-04-03T05:55:26.04Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "frmWorkEntry.aspx.cs",
+              "DocumentMoniker": "C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\forms\\frmWorkEntry.aspx.cs",
+              "RelativeDocumentMoniker": "forms\\frmWorkEntry.aspx.cs",
+              "ToolTip": "C:\\Users\\Aamir\\Desktop\\Zayd\\Project\\Dokaan\\forms\\frmWorkEntry.aspx.cs",
+              "RelativeToolTip": "forms\\frmWorkEntry.aspx.cs",
+              "ViewState": "AgIAAJMAAAAAAAAAAAAiwDgAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-03T05:55:25.177Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

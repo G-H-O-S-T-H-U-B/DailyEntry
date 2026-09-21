@@ -1,0 +1,255 @@
+CREATE TABLE customer (
+    customer_id bigint IDENTITY(1,1) PRIMARY KEY,
+    name varchar(225),
+    mobile varchar(10)
+);
+
+CREATE TABLE work_master (
+    work_master_id bigint IDENTITY(1,1) PRIMARY KEY,
+    work varchar(255),
+    fee decimal(10,2),
+    service_charge decimal(10,2),
+    tracking_link varchar(255)
+);
+
+CREATE TABLE status_master (
+    status_master_id bigint IDENTITY(1,1) PRIMARY KEY,
+    status varchar(255)
+);
+
+CREATE TABLE work (
+    work_id bigint IDENTITY(1,1) PRIMARY KEY,
+    customer_id bigint FOREIGN KEY REFERENCES customer(customer_id) NOT NULL,
+    work_master_id bigint FOREIGN KEY REFERENCES work_master(work_master_id) NOT NULL,
+    status_master_id bigint FOREIGN KEY REFERENCES status_master(status_master_id) NOT NULL,
+    application_id varchar(max),
+    total_amount decimal(10,2),
+    received_amount decimal(10,2),
+    balance_amount AS (total_amount - received_amount),
+    work_taken_date datetime DEFAULT GETDATE()
+);
+
+CREATE TABLE transaction_master (
+    transaction_master_id bigint IDENTITY(1,1) PRIMARY KEY,
+    work_id bigint FOREIGN KEY REFERENCES work(work_id) NOT NULL,
+    mode varchar(100),
+    transaction_amount decimal(10,2),
+    transaction_date datetime DEFAULT GETDATE()
+);
+
+-- sp_CrudEntry
+
+CREATE proc sp_CrudEntry    
+(    
+  @crud varchar(100),    
+     
+  -- CUSTOMER    
+  @customer_id bigint = null,    
+  @name varchar(255) = null,     
+  @mobile varchar(10) = null,    
+    
+  -- WORK    
+  @work_id bigint = null,    
+  @work_master_id bigint = null,    
+  @status_master_id bigint = null,    
+  @application_id varchar(max) = null,    
+  @total_amount decimal(10,2) = null,    
+  @received_amount decimal(10,2) = null,    
+  @work_taken_date datetime = null,    
+  @fee decimal(10,2) = null,  
+  -- TRANSACTION    
+  @transaction_master_id bigint = null,    
+  @mode varchar(100) = null,    
+  @transaction_amount decimal(10,2) = null,    
+  @transaction_date datetime = null    
+)    
+as    
+begin    
+     
+  begin try    
+    begin transaction    
+    
+    if @crud = 'INSERT'    
+    begin    
+          
+      -- CUSTOMER    
+      insert into customer(name, mobile) values    
+      (@name, @mobile)    
+    
+      declare @customer_id_max bigint = scope_identity()    
+    
+      -- WORK    
+      insert into work(customer_id, work_master_id, status_master_id, application_id, total_amount, received_amount,    
+                       work_taken_date, fee) values    
+      (@customer_id_max, @work_master_id, @status_master_id, @application_id, @total_amount, 0, @work_taken_date, @fee)          
+    
+      declare @work_id_max bigint = scope_identity()    
+    
+      -- TRANSACTION    
+      insert into transaction_master(work_id, mode, transaction_amount, transaction_date) values    
+      (@work_id_max, @mode, @transaction_amount, @transaction_date)    
+    
+      exec sp_update_amount @work_id = @work_id_max    
+    
+    end    
+    else if @crud = 'UPDATE'    
+    begin    
+          
+      -- CUSTOMER    
+      update customer set     
+        name = @name,    
+        mobile = @mobile    
+      where customer_id = @customer_id     
+    
+      -- WORK    
+      update work set     
+        work_master_id = @work_master_id,    
+        status_master_id = @status_master_id,    
+        application_id = @application_id,    
+        total_amount = isnull(@total_amount, total_amount), 
+        work_taken_date = isnull(@work_taken_date, work_taken_date),
+        fee = isnull(@fee, fee)
+      where work_id = @work_id    
+    
+      -- TRANSACTION    
+      if @transaction_amount != 0    
+      begin    
+          insert into transaction_master(work_id, mode, transaction_amount, transaction_date) values    
+          (@work_id, @mode, @transaction_amount, @transaction_date)    
+    
+          exec sp_update_amount @work_id = @work_id    
+      end    
+    
+    end    
+    else if @crud = 'DELETE'    
+    begin    
+          
+      -- TRANSACTION    
+      delete from transaction_master where work_id = @work_id    
+    
+      -- WORK    
+      delete from work where customer_id = @customer_id    
+    
+      -- CUSTOMER     
+      delete from customer where customer_id = @customer_id    
+    
+    end    
+    
+    commit transaction    
+  end try    
+  begin catch    
+    IF @@TRANCOUNT > 0     
+    ROLLBACK TRANSACTION;    
+    
+    DECLARE @ErrorMessage NVARCHAR(4000) = ERROR_MESSAGE();    
+    RAISERROR(@ErrorMessage, 16, 1);    
+    
+  end catch    
+end
+
+-- sp_update_amount (for work table) 
+
+CREATE proc sp_update_amount    
+(    
+  @work_id bigint    
+)    
+as    
+begin    
+    
+  begin try    
+
+    update work 
+    set received_amount = ISNULL((select sum(transaction_amount) from transaction_master where work_id = @work_id), 0)
+    where work_id = @work_id
+    
+  end try    
+  begin catch    
+    throw    
+  end catch    
+    
+end
+
+-- WORK MASTER crud
+
+CREATE PROC sp_crud_work_master
+(
+    @crud VARCHAR(20),
+    @work_master_id VARCHAR(255) = NULL,
+    @work VARCHAR(255) = NULL,
+    @fee DECIMAL(10,2) = NULL,
+    @service_charge DECIMAL(10,2) = NULL,
+    @tracking_link VARCHAR(MAX) = NULL
+)
+AS
+BEGIN
+    BEGIN TRY
+        BEGIN TRANSACTION
+
+        IF @crud = 'INSERT'
+        BEGIN
+
+            INSERT INTO work_master (work, fee, service_charge, tracking_link)
+            VALUES(@work, @fee, @service_charge, @tracking_link)
+
+        END
+        ELSE IF @crud = 'UPDATE'
+        BEGIN
+            
+            UPDATE work_master
+            SET
+               work = @work,
+               fee = @fee,
+               service_charge = @service_charge,
+               tracking_link = @tracking_link 
+            WHERE work_master_id = @work_master_id
+
+        END
+        ELSE IF @crud = 'DELETE'
+        BEGIN
+
+            DELETE FROM work_master WHERE work_master_id = @work_master_id
+
+        END
+
+        COMMIT TRANSACTION
+    END TRY
+    BEGIN CATCH
+        ROLLBACK TRANSACTION
+    END CATCH
+END
+
+-- CALCULATE TOTAL FOR DASHBOARD
+
+CREATE PROC sp_calcTotal
+(
+    @Date DATE
+)
+AS
+BEGIN
+    WITH TransactionSummary AS (
+        SELECT 
+            work_id,
+            SUM(CASE WHEN mode = 'Cash' THEN transaction_amount ELSE 0 END) AS Cash_Paid,
+            SUM(CASE WHEN mode = 'Online' THEN transaction_amount ELSE 0 END) AS Online_Paid
+        FROM transaction_master
+        GROUP BY work_id
+    )
+    SELECT 
+        -- Totals for Work Columns (Summed from the 'work' table)
+        SUM(CASE WHEN ts.Cash_Paid > 0 THEN w.total_amount ELSE 0 END) AS [Total Amount Cash],
+        SUM(CASE WHEN ts.Online_Paid > 0 THEN w.total_amount ELSE 0 END) AS [Total Amount Online],
+    
+        SUM(CASE WHEN ts.Cash_Paid > 0 THEN w.received_amount ELSE 0 END) AS [Received Amount Cash],
+        SUM(CASE WHEN ts.Online_Paid > 0 THEN w.received_amount ELSE 0 END) AS [Received Amount Online],
+    
+        SUM(CASE WHEN ts.Cash_Paid > 0 THEN w.balance_amount ELSE 0 END) AS [Balance Amount Cash],
+        SUM(CASE WHEN ts.Online_Paid > 0 THEN w.balance_amount ELSE 0 END) AS [Balance Amount Online],
+
+        -- Totals for Transaction Column (Summed from our summary)
+        SUM(ts.Cash_Paid) AS [Total Transaction Cash],
+        SUM(ts.Online_Paid) AS [Total Transaction Online]
+
+    FROM work w
+    LEFT JOIN TransactionSummary ts ON w.work_id = ts.work_id
+    WHERE FORMAT(work_taken_date, 'yyyy:MM') = FORMAT(@Date, 'yyyy:MM') 
+END
