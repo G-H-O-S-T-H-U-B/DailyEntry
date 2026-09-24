@@ -15,6 +15,29 @@ namespace Dokaan.forms
 {
     public partial class frmAddAgent : System.Web.UI.Page
     {
+        public class validateForm
+        {
+            public string agent_name { get; set; }
+            public string agent_mobile { get; set; }
+            public string message { get; private set; }
+
+            public bool validate()
+            {
+                if (string.IsNullOrEmpty(agent_name))
+                {
+                    message = "Enter Agent Name";
+                    return false;
+                }
+                if (string.IsNullOrEmpty(agent_mobile))
+                {
+                    message = "Enter Agent Mobile";
+                    return false;
+                }
+
+                return true;
+            }
+        }
+
         static string conStr = System.Configuration.ConfigurationManager.ConnectionStrings["con"].ConnectionString;
 
         protected void Page_Load(object sender, EventArgs e)
@@ -34,7 +57,7 @@ namespace Dokaan.forms
                     initGrid();
 
                     if (!string.IsNullOrEmpty(agent_id))
-                    { 
+                    {
                         readAll(agent_id);
                     }
                 }
@@ -75,7 +98,7 @@ namespace Dokaan.forms
         {
             try
             {
-                for (int i =0; i < dt.Rows.Count; i++)
+                for (int i = 0; i < dt.Rows.Count; i++)
                 {
                     int work_master_id = Convert.ToInt32(dt.Rows[i]["work_master_id"]);
 
@@ -152,25 +175,40 @@ namespace Dokaan.forms
                 dt.Columns.Add("work_master_id");
                 dt.Columns.Add("agent_id");
 
-                if (ViewState["agent_id"] != null)  // UPDATE
+                validateForm vf = new validateForm
                 {
-                    agent_id_insert = Convert.ToInt32(ViewState["agent_id"]);
-                    agent_work_id_insert = commanCode.getMaxValuePlus1("agent_work_id", "agent_work");
-                    getCheckedWorkIds(ref dt, agent_id_insert, agent_work_id_insert);
+                    agent_name = txtAgentName.Text.Trim(),
+                    agent_mobile = txtAgentMobile.Text.Trim(),
+                };
 
-                    commanCode.sp_CrudAgent("UPDATE", agent_id_insert, txtAgentName.Text.Trim(), txtAgentMobile.Text.Trim(), dt);
-                    //if(ViewState["readAllDataTable"] != null) commanCode.updateFolder((DataTable)ViewState["readAllDataTable"], dt);
-                    ScriptManager.RegisterStartupScript(this, GetType(), "SuccessInsertMessage", "alert('Agent Details Updated Successfully')", true);
+                if (vf.validate())
+                {
+                    if (ViewState["agent_id"] != null)  // UPDATE
+                    {
+                        agent_id_insert = Convert.ToInt32(ViewState["agent_id"]);
+                        agent_work_id_insert = commanCode.getMaxValuePlus1("agent_work_id", "agent_work");
+                        getCheckedWorkIds(ref dt, agent_id_insert, agent_work_id_insert);
+
+                        commanCode.sp_CrudAgent("UPDATE", agent_id_insert, txtAgentName.Text.Trim(), txtAgentMobile.Text.Trim(), dt);
+                        //if(ViewState["readAllDataTable"] != null) commanCode.updateFolder((DataTable)ViewState["readAllDataTable"], dt);
+                        ScriptManager.RegisterStartupScript(this, GetType(), "SuccessInsertMessage", "alert('Agent Details Updated Successfully')", true);
+                    }
+                    else // INSERT
+                    {
+                        agent_id_update = commanCode.getMaxValuePlus1("agent_id", "agent");
+                        agent_work_id_update = commanCode.getMaxValuePlus1("agent_work_id", "agent_work");
+                        getCheckedWorkIds(ref dt, agent_id_update, agent_work_id_update);
+
+                        commanCode.sp_CrudAgent("INSERT", agent_id_update, txtAgentName.Text.Trim(), txtAgentMobile.Text.Trim(), dt);
+                        //commanCode.createFolder(dt);
+                        ScriptManager.RegisterStartupScript(this, GetType(), "SuccessUpdateMessage", "alert('Agent Details Updated Successfully')", true);
+                    }
                 }
-                else // INSERT
+                else
                 {
-                    agent_id_update = commanCode.getMaxValuePlus1("agent_id", "agent");
-                    agent_work_id_update = commanCode.getMaxValuePlus1("agent_work_id", "agent_work");
-                    getCheckedWorkIds(ref dt, agent_id_update, agent_work_id_update);
-
-                    commanCode.sp_CrudAgent("INSERT", agent_id_update, txtAgentName.Text.Trim(), txtAgentMobile.Text.Trim(), dt);
-                    //commanCode.createFolder(dt);
-                    ScriptManager.RegisterStartupScript(this, GetType(), "SuccessUpdateMessage", "alert('Agent Details Updated Successfully')", true);
+                    lblMessage.Text = vf.message;
+                    if (vf.message.Contains("Name")) txtAgentName.Focus();
+                    if (vf.message.Contains("Mobile")) txtAgentMobile.Focus();
                 }
 
                 initGrid(); // Calling this to prevent js searching error alert box

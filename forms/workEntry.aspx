@@ -42,7 +42,7 @@
                     </div>
 
                     <div class="row pt-3 mx-0 border-0 border-primary">
-                        <div class="col-12 px-0 table table-responsive ">
+                        <div class="col-12 px-0 table table-responsive">
                             <asp:GridView runat="server" ID="gvWorkRecord" AutoGenerateColumns="false" CssClass="w-100 text-nowrap small" AlternatingRowStyle-CssClass="grey_1"
                                 OnRowEditing="gvWorkRecord_RowEditing" OnRowCancelingEdit="gvWorkRecord_RowCancelingEdit" OnRowUpdating="gvWorkRecord_RowUpdating"
                                 OnRowDeleting="gvWorkRecord_RowDeleting" DataKeyNames="bill_id, customer_id, work_id, work_master_id, status_master_id" OnRowDataBound="gvWorkRecord_RowDataBound">
@@ -101,7 +101,22 @@
                                     <asp:TemplateField HeaderText="Work" HeaderStyle-CssClass="t_white shade_2 p-2">
                                         <ItemTemplate>
                                             <div class="w-100 p-2">
+                                                <%--<span class="me-1">
+                                                    <a href='<%# Eval("tracking_link") %>' class="text-decoration-none" style="font-size: 10px;" target="_blank">
+                                                        <i class="fa fa-link text-primary"></i>
+                                                    </a>
+                                                </span>--%>
                                                 <%# Eval("work") %>
+                                                <span class="ms-1">
+                                                    <a href='<%# Eval("tracking_link") %>' 
+                                                       class="text-decoration-none" 
+                                                       style="font-size: 10px;" 
+                                                       target="_blank" 
+                                                       runat="server" 
+                                                       visible='<%# !string.IsNullOrEmpty(Eval("tracking_link")?.ToString()) %>'>
+                                                        <i class="fa fa-link text-primary"></i>
+                                                    </a>
+                                                </span>
                                             </div>
                                         </ItemTemplate>
                                         <EditItemTemplate>
@@ -113,7 +128,7 @@
 
                                     <asp:TemplateField HeaderText="Status" HeaderStyle-CssClass="t_white shade_2 p-2">
                                         <ItemTemplate>
-                                            <div class='w-100 px-2 py-1 text-center rounded-4 
+                                            <div style="font-size: 12px;" class='w-100 px-2 py-1 text-center rounded-4 
                                                 <%# Eval("status").ToString() == "Pending" ? "bg-warning text-dark" :
                                                 Eval("status").ToString() == "Process" ? "bg-primary text-white" :
                                                 Eval("status").ToString() == "Query" ? "bg-secondary text-white" :
@@ -140,7 +155,7 @@
                                         </EditItemTemplate>
                                     </asp:TemplateField>
 
-                                    <asp:TemplateField HeaderText="Service Charge" HeaderStyle-CssClass="t_white shade_2 p-2">
+                                    <asp:TemplateField HeaderText="Serv Chg" HeaderStyle-CssClass="t_white shade_2 p-2">
                                         <ItemTemplate>
                                             <div class="w-100 p-2">
                                                 <%# Eval("total_amount") %>
@@ -151,7 +166,7 @@
                                         </EditItemTemplate>
                                     </asp:TemplateField>
 
-                                    <asp:TemplateField HeaderText="Balance Amount" HeaderStyle-CssClass="t_white shade_2 p-2">
+                                    <asp:TemplateField HeaderText="Bal Amt" HeaderStyle-CssClass="t_white shade_2 p-2">
                                         <ItemTemplate>
                                             <div class="w-100 p-2">
                                                 <%# Eval("balance_amount") %>
@@ -162,7 +177,7 @@
                                         </edititemtemplate>--%>
                                     </asp:TemplateField>
 
-                                    <asp:TemplateField HeaderText="Created Date" HeaderStyle-CssClass="t_white shade_2 p-2">
+                                    <asp:TemplateField HeaderText="Date" HeaderStyle-CssClass="t_white shade_2 p-2">
                                         <ItemTemplate>
                                             <div class="w-100 p-2">
                                                 <%# Eval("work_taken_date", "{0:dd-MMM-yyyy hh:mm tt}") %>

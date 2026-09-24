@@ -74,6 +74,8 @@
                         <div class="col-12 px-1 mt-2">
                             <asp:Button runat="server" ID="btnSave" Text="Save" CssClass=" py-2 px-4 shade_2 t_white border-0" OnClick="btnSave_Click" />
                             <asp:Button runat="server" ID="btnBack" Text="Back" CssClass=" py-2 px-4 shade_2 t_white border-0" OnClick="btnBack_Click" />
+                            <br />
+                            <br />
                             <asp:Label runat="server" ID="lblMessage"></asp:Label>
                         </div>
                     </div>

@@ -92,14 +92,18 @@
                                         <asp:ListItem Selected="True" Value="0">Select</asp:ListItem>
                                     </asp:DropDownList>
                                 </div>
-                                <!-- MOBILE -->
+                                <!-- WOTK -->
                                 <div class="col-lg-4 col-md-6 col-12 px-1 mt-2">
-                                    <asp:Label runat="server" ID="lblMobile" AssociatedControlID="txtMobile" CssClass="small">
+                                    <asp:Label runat="server" ID="lblWork" AssociatedControlID="drpWork" CssClass="small">
                                         <p class="mb-0">
-                                            Mobile
+                                            Work
+                                            <span class="text-danger">*
+                                            </span>
                                         </p>
                                     </asp:Label>
-                                    <asp:TextBox runat="server" ID="txtMobile" TextMode="Phone" MaxLength="10" CssClass="w-100 p-2 border-0" placeholder=""></asp:TextBox>
+                                    <asp:DropDownList runat="server" ID="drpWork" CssClass="w-100 p-2 border-0" AppendDataBoundItems="true" AutoPostBack="true" OnSelectedIndexChanged="drpWork_SelectedIndexChanged">
+                                        <asp:ListItem Value="0" Text="Select"></asp:ListItem>
+                                    </asp:DropDownList>
                                 </div>
                                 <!-- STATUS -->
                                 <div class="col-lg-4 col-md-6 col-12 px-1 mt-2">
@@ -123,18 +127,14 @@
                                     </asp:Label>
                                     <asp:TextBox runat="server" ID="txtApplicationId" placeholder="" CssClass="w-100 p-2 border-0"></asp:TextBox>
                                 </div>
-                                <!-- WOTK -->
+                                <!-- MOBILE -->
                                 <div class="col-lg-4 col-md-6 col-12 px-1 mt-2">
-                                    <asp:Label runat="server" ID="lblWork" AssociatedControlID="drpWork" CssClass="small">
+                                    <asp:Label runat="server" ID="lblMobile" AssociatedControlID="txtMobile" CssClass="small">
                                         <p class="mb-0">
-                                            Work
-                                            <span class="text-danger">*
-                                            </span>
+                                            Mobile
                                         </p>
                                     </asp:Label>
-                                    <asp:DropDownList runat="server" ID="drpWork" CssClass="w-100 p-2 border-0" AppendDataBoundItems="true" AutoPostBack="true" OnSelectedIndexChanged="drpWork_SelectedIndexChanged">
-                                        <asp:ListItem Value="0" Text="-- Select --"></asp:ListItem>
-                                    </asp:DropDownList>
+                                    <asp:TextBox runat="server" ID="txtMobile" TextMode="Phone" MaxLength="10" CssClass="w-100 p-2 border-0" placeholder=""></asp:TextBox>
                                 </div>
                                 <!-- DESCRIPTION -->
                                 <div class="col-lg-8 col-md-6 col-12 px-1 mt-2">
@@ -456,7 +456,6 @@
                 <div class="col-12 px-1 mt-3">
                     <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="me-0 py-2 px-4 shade_4 t_white border-0" OnClick="btnSave_Click" title="Ctrl + S" />
                     <asp:Button runat="server" ID="btnBack" Text="Back" CssClass="mx-0 py-2 px-4 shade_1 t_white border-0" OnClick="btnBack_Click" />
-
                     <asp:Label runat="server" ID="lblMessage" Text="" CssClass="ms-2"></asp:Label>
                 </div>
             </div>
@@ -468,6 +467,10 @@
             <div class="modal fade" id="myExampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Transaction History</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" data-bs-target="myExampleModal" aria-label="Close"></button>
+                        </div>
                         <div class="modal-body">
 
                             <asp:UpdatePanel runat="server" ID="updtPnlTransaction">

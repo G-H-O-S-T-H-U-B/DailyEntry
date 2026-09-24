@@ -197,19 +197,21 @@ namespace Dokaan.forms
         {
             try
             {
-                //if (drpAgent.SelectedValue != "0")
-                //{
-                //    string agent_id = drpAgent.SelectedValue.Trim();
-                //    string query = $@"
-                //    select 
-                //        aw.agent_id, wm.work, wm.work_master_id from agent_work aw
-                //    join work_master wm on aw.work_master_id = wm.work_master_id where agent_id = {agent_id}
-                //    order by work asc";
+                if (drpAgent.SelectedValue != "0")
+                {
+                    string agent_id = drpAgent.SelectedValue.Trim();
+                    string query = $@"
+                    select 
+                        aw.agent_id, wm.work, wm.work_master_id from agent_work aw
+                    join work_master wm on aw.work_master_id = wm.work_master_id where agent_id = {agent_id}
+                    order by work asc";
 
-                //    commanCode.drpfill(drpWork, query, "work_master_id", "work");
+                    drpWork.Items.Clear();
+                    drpWork.Items.Add(new ListItem("Select", "0"));
+                    commanCode.drpfill(drpWork, query, "work_master_id", "work");
 
-                //    drpWork.Focus();
-                //}
+                    drpAgent.Focus();
+                }
             }
             catch (Exception ex)
             {

@@ -5,10 +5,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|c:\\users\\aamir\\desktop\\zayd\\projects\\dokaan\\forms\\workentry.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
       "RelativeMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|solutionrelative:forms\\workentry.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|c:\\users\\aamir\\desktop\\zayd\\projects\\dokaan\\forms\\workentry.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{04B00136-A72A-450E-A066-85E067243670}|Dokaan.csproj|solutionrelative:forms\\workentry.aspx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,20 +14,15 @@
       "DocumentGroups": [
         {
           "DockedHeight": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 2,
           "Children": [
             {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "workEntry.aspx.cs",
-              "DocumentMoniker": "C:\\Users\\Aamir\\Desktop\\Zayd\\Projects\\Dokaan\\forms\\workEntry.aspx.cs",
-              "RelativeDocumentMoniker": "forms\\workEntry.aspx.cs",
-              "ToolTip": "C:\\Users\\Aamir\\Desktop\\Zayd\\Projects\\Dokaan\\forms\\workEntry.aspx.cs",
-              "RelativeToolTip": "forms\\workEntry.aspx.cs",
-              "ViewState": "AgIAAMAAAAAAAAAAAADgv90AAAA9AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-20T15:35:55.189Z",
-              "EditorCaption": ""
+              "$type": "Bookmark",
+              "Name": "ST:444423023:0:{81164725-9a96-4ece-a4cb-440d8fd285e5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1948313171:0:{81164725-9a96-4ece-a4cb-440d8fd285e5}"
             },
             {
               "$type": "Document",
@@ -43,7 +34,7 @@
               "RelativeToolTip": "forms\\workEntry.aspx",
               "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-09-20T15:33:19.899Z",
+              "WhenOpened": "2026-09-24T16:40:31.724Z",
               "EditorCaption": ""
             }
           ]

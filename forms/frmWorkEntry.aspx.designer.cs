@@ -105,22 +105,22 @@ namespace Dokaan.forms
         protected global::System.Web.UI.WebControls.DropDownList drpAgent;
 
         /// <summary>
-        /// lblMobile control.
+        /// lblWork control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblMobile;
+        protected global::System.Web.UI.WebControls.Label lblWork;
 
         /// <summary>
-        /// txtMobile control.
+        /// drpWork control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtMobile;
+        protected global::System.Web.UI.WebControls.DropDownList drpWork;
 
         /// <summary>
         /// lblStatus control.
@@ -159,22 +159,22 @@ namespace Dokaan.forms
         protected global::System.Web.UI.WebControls.TextBox txtApplicationId;
 
         /// <summary>
-        /// lblWork control.
+        /// lblMobile control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblWork;
+        protected global::System.Web.UI.WebControls.Label lblMobile;
 
         /// <summary>
-        /// drpWork control.
+        /// txtMobile control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList drpWork;
+        protected global::System.Web.UI.WebControls.TextBox txtMobile;
 
         /// <summary>
         /// lblDescription control.
