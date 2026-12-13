@@ -34,6 +34,7 @@ namespace Dokaan.forms
                     dailyTransactionChart(txtDate.Text);
                     dailyExpense(txtDate.Text);
                     topWorkChart(txtDate.Text);
+                    dailyProfit(txtDate.Text);
                 }
             }
             catch (Exception ex)
@@ -54,6 +55,7 @@ namespace Dokaan.forms
                 dailyTransactionChart(date);
                 dailyExpense(date);
                 topWorkChart(date);
+                dailyProfit(date);
             }
             catch (Exception ex)
             {
@@ -71,7 +73,7 @@ namespace Dokaan.forms
                                     c.name, c.mobile,
                                     wm.work,
                                     s.status,
-                                    w.application_id, w.total_amount, w.received_amount, w.balance_amount, w.work_taken_date
+                                    w.application_id, w.total_amount, w.received_amount, w.balance_amount, w.work_taken_date, w.agent_name
                                 from bill b 
                                 join customer c on b.bill_id = c.bill_id
                                 join work w on c.customer_id = w.customer_id
@@ -134,7 +136,7 @@ namespace Dokaan.forms
 
                     // PROFIT
                     decimal profitCash = Convert.ToDecimal(dt.Rows[1]["Cash"].ToString()) - Convert.ToDecimal(dt.Rows[0]["Cash"].ToString());
-                    decimal profitOnline = Convert.ToDecimal(dt.Rows[1]["Online"].ToString()) - (Convert.ToDecimal(dt.Rows[0]["Online"].ToString()) + Convert.ToDecimal(dt.Rows[2]["Fee"].ToString()));
+                    decimal profitOnline = Convert.ToDecimal(dt.Rows[1]["Online"].ToString()) - (Convert.ToDecimal(dt.Rows[0]["Online"].ToString()) + Convert.ToDecimal(dt.Rows[2]["Fee_Online"].ToString()));
                     decimal profit = profitCash + profitOnline;
 
                     lblProfitCash.Text = profitCash.ToString();
@@ -180,7 +182,6 @@ namespace Dokaan.forms
                 string sDate = startDate.ToString("yyyy-MM-dd");
                 string eDate = endDate.ToString("yyyy-MM-dd");
 
-
                 string query = $@"
                 select sum(transaction_amount) as amount, cast(transaction_date as date) as date from transaction_master
                 where transaction_date >= '{sDate}' and transaction_date <= '{eDate}'
@@ -218,8 +219,8 @@ namespace Dokaan.forms
                         datasets: [{{
                             label: 'Daily Transaction',
                             data: {amountJson}, // Sets total amounts on Y-axis
-                            borderColor: 'rgba(75, 192, 192, 1)',
-                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                            borderColor: '#6e8cfb',
+                            backgroundColor: '#6e8cfb4f',
                             borderWidth: 2,
                             fill: true,
                             tension: 0.0
@@ -336,6 +337,113 @@ namespace Dokaan.forms
             }
         }
 
+        protected void dailyProfit(string date)
+        {
+            try
+            {
+                DateTime selectedDate = DateTime.ParseExact(txtDate.Text.Trim(), "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+
+                DateTime startDate = new DateTime(selectedDate.Year, selectedDate.Month, 1);
+                DateTime endDate = startDate.AddMonths(1);
+
+                string sDate = startDate.ToString("yyyy-MM-dd");
+                string eDate = endDate.ToString("yyyy-MM-dd");
+
+                string query = $@"
+                with abc as (
+                    select
+                        sum(profit) as profit,
+                        cast(work_taken_date as date) as date
+                    from work
+                    where work_taken_date >= '{sDate}'
+                        and work_taken_date <  '{eDate}'
+                    group by cast(work_taken_date as date)
+                ),
+                xyz as (
+                    select
+                        sum(expense_amount) as expense,
+                        cast(expense_date as date) as date
+                    from expense
+                    where expense_date >= '{sDate}'
+                        and expense_date <  '{eDate}'
+                    group by cast(expense_date as date)
+                )
+                select
+                    coalesce(a.date, b.date) as date,
+                    coalesce(a.profit, 0) as profit,
+                    coalesce(b.expense, 0) as expense,
+                    coalesce(a.profit, 0) - coalesce(b.expense, 0) as amount
+                from abc a
+                full outer join xyz b
+                    on a.date = b.date
+                order by date;";
+
+                DataTable dt = commanCode.getDataTable(query);
+
+                List<string> dateList = new List<string>();
+                List<decimal> amountList = new List<decimal>();
+
+                foreach (DataRow row in dt.Rows)
+                {
+                    dateList.Add(row["date"].ToString().TrimEnd('0', ':'));
+                    amountList.Add(Convert.ToDecimal(row["amount"]));
+                }
+
+                // Convert lists to JSON strings
+                JavaScriptSerializer serializer = new JavaScriptSerializer();
+                string dateJson = serializer.Serialize(dateList);     // X-axis categories (Labels)
+                string amountJson = serializer.Serialize(amountList); // Y-axis values (Data)
+
+                // Register Chart.js initialization script
+                string chartScript = $@"
+                const ceetx = document.getElementById('profitChart').getContext('2d');
+            
+                // Destroy existing instance if re-rendering on PostBack
+                if (window.profitChartInstance) {{
+                    window.profitChartInstance.destroy();
+                }}
+
+                window.profitChartInstance = new Chart(ceetx, {{
+                    type: 'line',
+                    data: {{
+                        labels: {dateJson}, // Sets dates on X-axis
+                        datasets: [{{
+                            label: 'Profit',
+                            data: {amountJson}, // Sets total amounts on Y-axis
+                            borderColor: 'rgba(75, 192, 192, 1)',
+                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.0
+                        }}]
+                    }},
+                    options: {{
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {{
+                            y: {{
+                                beginAtZero: true
+                            }},
+                            x: {{
+                                ticks: {{
+                                    font: {{
+                                        size: 10 
+                                    }}
+                                }}
+                            }}
+                        }}
+                    }}
+                }});";
+
+                ScriptManager.RegisterStartupScript(this, GetType(), "dailyProfitChart", chartScript, true);
+            }
+            catch (Exception ex)
+            {
+                // Handle or log exception
+                ScriptManager.RegisterStartupScript(this, GetType(), "dailyProfitChartError", $"alert('{ex.Message.Replace("'", "\\'")}');", true);
+            }
+        }
+
         protected void topWorkChart(string date)
         {
             try
@@ -350,7 +458,7 @@ namespace Dokaan.forms
 
                 string query = $@"
                     SELECT 
-                        TOP 5
+                        TOP 10
                     work,
                     SUM(profit) AS amount
                     FROM work w

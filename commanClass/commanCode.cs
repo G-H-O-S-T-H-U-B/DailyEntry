@@ -82,7 +82,7 @@ namespace Dokaan.commanClass
             }
             catch (Exception ex)
             {
-                throw new Exception("Error: " + ex.Message);
+                throw new Exception(ex.Message);
             }
         }
 
@@ -320,56 +320,35 @@ namespace Dokaan.commanClass
         }
 
         // FOLDERS CRUD
-        public static void createFolder(DataTable dt)
-        {
-            try
-            {
-                string works = "";
 
-                foreach (DataRow row in dt.Rows)
-                    works += $"'{row["work_master_id"]}',";
-                
-                string query = $@"
-                SELECT agent_name FROM agent WHERE agent_id = {dt.Rows[0]["agent_id"].ToString()};
-                SELECT work FROM work_master WHERE work_master_id IN ({works.TrimEnd(',')});";
+        //public static void createAllWorkFolder()
+        //{
+        //    try
+        //    {
+        //        DataTable dt = getDataTable("select work from work_master");
 
-                DataSet ds = getDataSet(query);
+        //        foreach (DataRow row in dt.Rows)
+        //        {
+        //            string folderWorkName = row["work"].ToString();
+        //            if (string.IsNullOrEmpty(folderWorkName)) throw new Exception("Please enter a valid folder name.");
 
-                DataTable agentTable = ds.Tables[0];
-                DataTable workTable = ds.Tables[1];
-
-                // CREATE AGENT FOLDER 
-                string agentName = agentTable.Rows[0]["agent_name"].ToString();
-                if (string.IsNullOrEmpty(agentName)) throw new Exception("Please enter a valid folder name.");
-                
-                string rootPath = "~/Works/" + agentName;
-                createFolder(rootPath);
-
-                // CREATE AGENT WORKS FOLDERS
-                foreach (DataRow row in workTable.Rows)
-                {
-                    string folderWorkName = row["work"].ToString();
-                    if (string.IsNullOrEmpty(folderWorkName)) throw new Exception("Please enter a valid folder name.");
-                    
-                    string workPath = $"~/Works/{agentName}/" + folderWorkName;
-                    createFolder(workPath);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Error: " + ex.Message);
-            }
-        }
+        //            string workPath = $"~/Works/" + folderWorkName;
+        //            createFolder(workPath);
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw new Exception("Error: " + ex.Message);
+        //    }
+        //}
 
         public static void createFolder(string rawPath)
         {
             try
             {
-                string physicalPath = HostingEnvironment.MapPath(rawPath);
-
-                if (!Directory.Exists(physicalPath))
+                if (!Directory.Exists(rawPath))
                 {
-                    Directory.CreateDirectory(physicalPath);
+                    Directory.CreateDirectory(rawPath);
                 }
             }
             catch (Exception ex)
@@ -378,58 +357,85 @@ namespace Dokaan.commanClass
             }
         }
 
-        public static void updateFolder(DataTable oldDataTable, DataTable newDataTable)
+        public static void renameFolder(string oldRawPath, string newRawPath)
         {
             try
             {
-                string works = "";
-
-                foreach (DataRow row in newDataTable.Rows)
-                    works += $"'{row["work_master_id"]}',";
-
-                string query = $@"
-                SELECT agent_name FROM agent WHERE agent_id = {newDataTable.Rows[0]["agent_id"].ToString()};
-                SELECT work FROM work_master WHERE work_master_id IN ({works.TrimEnd(',')});";
-
-                DataSet ds = getDataSet(query);
-
-                DataTable agentTable = ds.Tables[0];
-                DataTable workTable = ds.Tables[1];
-
-                // CREATE AGENT FOLDER 
-                string agentName = agentTable.Rows[0]["agent_name"].ToString();
-                if (string.IsNullOrEmpty(agentName)) throw new Exception("Please enter a valid folder name.");
-
-                string rootPath = "~/Works/" + agentName;
-                createFolder(rootPath);
-
-                // CREATE AGENT WORKS FOLDERS
-                foreach (DataRow row in workTable.Rows)
+                if (Directory.Exists(oldRawPath))
                 {
-                    string folderWorkName = row["work"].ToString();
-                    if (string.IsNullOrEmpty(folderWorkName)) throw new Exception("Please enter a valid folder name.");
-
-                    string workPath = $"~/Works/{agentName}/" + folderWorkName;
-                    createFolder(workPath);
+                    // Directory.Move is used for renaming/moving directories in .NET
+                    Directory.Move(oldRawPath, newRawPath);
+                }
+                else
+                {
+                    throw new DirectoryNotFoundException($"The source directory does not exist: {oldRawPath}");
                 }
             }
-            catch (Exception ex)
+            catch
             {
-                throw new Exception("Error: " + ex.Message);
+                throw; // Preserves the original stack trace
             }
         }
 
-        public static void deleteFolder()
+        public static void deleteFolderIfEmpty(string rawPath)
         {
             try
             {
-
+                if (Directory.Exists(rawPath))
+                {
+                    // Check if the directory contains any files or subdirectories
+                    if (!Directory.EnumerateFileSystemEntries(rawPath).Any())
+                    {
+                        Directory.Delete(rawPath);
+                    }
+                }
             }
-            catch (Exception ex)
+            catch
             {
-                throw new Exception("Error: " + ex.Message);
+                throw; // Best practice: use 'throw;' instead of 'throw ex;' to preserve the original stack trace
             }
         }
+
+        //public static void updateFolder(DataTable oldDataTable, DataTable newDataTable)
+        //{
+        //    try
+        //    {
+        //        string works = "";
+
+        //        foreach (DataRow row in newDataTable.Rows)
+        //            works += $"'{row["work_master_id"]}',";
+
+        //        string query = $@"
+        //        SELECT agent_name FROM agent WHERE agent_id = {newDataTable.Rows[0]["agent_id"].ToString()};
+        //        SELECT work FROM work_master WHERE work_master_id IN ({works.TrimEnd(',')});";
+
+        //        DataSet ds = getDataSet(query);
+
+        //        DataTable agentTable = ds.Tables[0];
+        //        DataTable workTable = ds.Tables[1];
+
+        //        // CREATE AGENT FOLDER 
+        //        string agentName = agentTable.Rows[0]["agent_name"].ToString();
+        //        if (string.IsNullOrEmpty(agentName)) throw new Exception("Please enter a valid folder name.");
+
+        //        string rootPath = "~/Works/" + agentName;
+        //        createFolder(rootPath);
+
+        //        // CREATE AGENT WORKS FOLDERS
+        //        foreach (DataRow row in workTable.Rows)
+        //        {
+        //            string folderWorkName = row["work"].ToString();
+        //            if (string.IsNullOrEmpty(folderWorkName)) throw new Exception("Please enter a valid folder name.");
+
+        //            string workPath = $"~/Works/{agentName}/" + folderWorkName;
+        //            createFolder(workPath);
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw new Exception("Error: " + ex.Message);
+        //    }
+        //}
 
         // NOTIFICATION COUNT
         public static void initNotification(Label lbl1, Label lbl2, Label lbl3, Label lbl5)

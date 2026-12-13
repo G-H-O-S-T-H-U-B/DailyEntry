@@ -92,14 +92,18 @@
                                         <asp:ListItem Selected="True" Value="0">Select</asp:ListItem>
                                     </asp:DropDownList>
                                 </div>
-                                <!-- MOBILE -->
+                                <!-- WOTK -->
                                 <div class="col-lg-4 col-md-6 col-12 px-1 mt-2">
-                                    <asp:Label runat="server" ID="lblMobile" AssociatedControlID="txtMobile" CssClass="small">
+                                    <asp:Label runat="server" ID="lblWork" AssociatedControlID="drpWork" CssClass="small">
                                         <p class="mb-0">
-                                            Mobile
+                                            Work
+                                            <span class="text-danger">*
+                                            </span>
                                         </p>
                                     </asp:Label>
-                                    <asp:TextBox runat="server" ID="txtMobile" TextMode="Phone" MaxLength="10" CssClass="w-100 p-2 border-0" placeholder=""></asp:TextBox>
+                                    <asp:DropDownList runat="server" ID="drpWork" CssClass="w-100 p-2 border-0" AppendDataBoundItems="true" AutoPostBack="true" OnSelectedIndexChanged="drpWork_SelectedIndexChanged">
+                                        <asp:ListItem Value="0" Text="Select"></asp:ListItem>
+                                    </asp:DropDownList>
                                 </div>
                                 <!-- STATUS -->
                                 <div class="col-lg-4 col-md-6 col-12 px-1 mt-2">
@@ -123,18 +127,14 @@
                                     </asp:Label>
                                     <asp:TextBox runat="server" ID="txtApplicationId" placeholder="" CssClass="w-100 p-2 border-0"></asp:TextBox>
                                 </div>
-                                <!-- WOTK -->
+                                <!-- MOBILE -->
                                 <div class="col-lg-4 col-md-6 col-12 px-1 mt-2">
-                                    <asp:Label runat="server" ID="lblWork" AssociatedControlID="drpWork" CssClass="small">
+                                    <asp:Label runat="server" ID="lblMobile" AssociatedControlID="txtMobile" CssClass="small">
                                         <p class="mb-0">
-                                            Work
-                                            <span class="text-danger">*
-                                            </span>
+                                            Mobile
                                         </p>
                                     </asp:Label>
-                                    <asp:DropDownList runat="server" ID="drpWork" CssClass="w-100 p-2 border-0" AppendDataBoundItems="true" AutoPostBack="true" OnSelectedIndexChanged="drpWork_SelectedIndexChanged">
-                                        <asp:ListItem Value="0" Text="-- Select --"></asp:ListItem>
-                                    </asp:DropDownList>
+                                    <asp:TextBox runat="server" ID="txtMobile" TextMode="Phone" MaxLength="10" CssClass="w-100 p-2 border-0" placeholder=""></asp:TextBox>
                                 </div>
                                 <!-- DESCRIPTION -->
                                 <div class="col-lg-8 col-md-6 col-12 px-1 mt-2">
@@ -168,93 +168,114 @@
                         <div class="col-lg-3 col-12 py-3 px-1 grey_2">
                             <asp:UpdatePanel runat="server" ID="updtPnl">
                                 <ContentTemplate>
-                                        <div class="row m-0">
-                                            <!-- TOTAL AMOUNT -->
-                                            <div class="col-12 px-1 mt-1 d-flex">
-                                                <!-- SERVICE CHARGE -->
-                                                <div class="me-1 w-75">
-                                                    <asp:Label runat="server" ID="lblServiceCharge" AssociatedControlID="txtServiceCharge" CssClass="small">
+                                    <div class="row m-0">
+                                        <!-- TOTAL AMOUNT -->
+                                        <div class="col-12 px-1 mt-1">
+                                            <!-- SERVICE CHARGE -->
+                                            <div class="me-1 w-100">
+                                                <asp:Label runat="server" ID="lblServiceCharge" AssociatedControlID="txtServiceCharge" CssClass="small">
                                                     <p class="mb-0">
                                                         Service
                                                         <span class="text-danger">*
                                                         </span>
                                                     </p>
-                                                    </asp:Label>
-                                                    <asp:TextBox runat="server" ID="txtServiceCharge" ClientIDMode="Static" placeholder="" CssClass="w-100 p-2 border-0" Text="0" TextMode="Number" onblur="if(this.value == ''){this.value = 0}"></asp:TextBox>
-                                                </div>
-                                                <!-- FEE -->
-                                                <div class="ms-1 w-50">
-                                                    <asp:Label runat="server" ID="Label1" AssociatedControlID="txtServiceCharge" CssClass="small">
+                                                </asp:Label>
+                                                <asp:TextBox runat="server" ID="txtServiceCharge" ClientIDMode="Static" placeholder="" CssClass="w-100 p-2 border-0" Text="0" TextMode="Number" step="any" onblur="if(this.value == ''){this.value = 0}"></asp:TextBox>
+                                            </div>
+                                        </div>
+                                        <!-- FEE -->
+                                        <div class="col-12 px-1 mt-1 d-flex align-items-end">
+                                            <div class="">
+                                                <asp:Label runat="server" ID="Label1" AssociatedControlID="txtServiceCharge" CssClass="small">
                                                     <p class="mb-0">
                                                         Fee
                                                         <span class="text-danger">*
                                                         </span>
                                                     </p>
-                                                    </asp:Label>
-                                                    <asp:TextBox runat="server" ID="txtFee" ClientIDMode="Static" placeholder="" CssClass="w-100 p-2 border-0" Text="0" TextMode="Number" onblur="if(this.value == ''){this.value = 0}"></asp:TextBox>
-                                                </div>
+                                                </asp:Label>
+                                                <asp:TextBox runat="server" ID="txtFee" ClientIDMode="Static" placeholder="" CssClass="w-100 p-2 border" Text="0" TextMode="Number" step="any"
+                                                    oninput="document.getElementById('drpFeeMode').disabled = !(Number(this.value) > 0)" onblur="if(this.value == ''){this.value = 0}">
+                                                </asp:TextBox>
                                             </div>
-                                            <!-- RECEIVED AMOUNT -->
-                                            <div class="col-12 px-1 mt-2 d-flex">
-                                                <div class="me-1 w-75">
-                                                    <asp:Label runat="server" ID="lblReceivedAmount" AssociatedControlID="txtReceivedAmount" CssClass="small">
+                                            <div class="w-100">
+                                                <asp:Label runat="server" ID="Label4" CssClass="small">
+                                                    <p class="mb-0">
+                                                        &nbsp;
+                                                    </p>
+                                                </asp:Label>
+                                                <asp:DropDownList runat="server" ID="drpFeeMode" CssClass="w-100 p-2 border" ClientIDMode="Static" disabled="true" >
+                                                    <asp:ListItem Value="Online" Selected="True">Online</asp:ListItem>
+                                                    <asp:ListItem Value="Cash">Cash</asp:ListItem>
+                                                </asp:DropDownList>
+                                            </div>
+                                            <div class="w-25 grey_1 p-2 text-center">
+                                                <asp:CheckBox runat="server" ID="chkIsFeeDeducted" CssClass="mb-0" ToolTip="Is Fee Deducted" />
+                                            </div>
+                                        </div>
+                                        <!-- RECEIVED AMOUNT -->
+                                        <div class="col-12 px-1 mt-2 d-flex">
+                                            <div class="me-1 w-75">
+                                                <asp:Label runat="server" ID="lblReceivedAmount" AssociatedControlID="txtReceivedAmount" CssClass="small">
                                                     <p class="mb-0">
                                                         Tot Recived
                                                     </p>
-                                                    </asp:Label>
-                                                    <asp:TextBox runat="server" ID="txtReceivedAmount" ClientIDMode="Static" placeholder="" CssClass="w-100 p-2 border-0 grey_1 text-secondary" Text="0" ReadOnly="true" TabIndex="-1"></asp:TextBox>
-                                                </div>
-                                                <div class="ms-1 w-50">
-                                                    <asp:Label runat="server" ID="Label2" AssociatedControlID="txtReceivedAmount" CssClass="small">
+                                                </asp:Label>
+                                                <asp:TextBox runat="server" ID="txtReceivedAmount" ClientIDMode="Static" placeholder="" CssClass="w-100 p-2 border-0 grey_1 text-secondary" Text="0" ReadOnly="true" TabIndex="-1"></asp:TextBox>
+                                            </div>
+                                            <div class="ms-1 w-50">
+                                                <asp:Label runat="server" ID="Label2" AssociatedControlID="txtReceivedAmount" CssClass="small">
                                                     <p class="mb-0">
                                                         Profit
                                                     </p>
-                                                    </asp:Label>
-                                                    <asp:TextBox runat="server" ID="txtProfit" ClientIDMode="Static" placeholder="" CssClass="w-100 p-2 border-0 grey_1 text-secondary" Text="0" ReadOnly="true" TabIndex="-1"></asp:TextBox>
-                                                </div>
-                                            </div>
-                                            <!-- ADD AMOUNT -->
-                                            <div class="col-12 px-1 mt-2">
-                                                <asp:Label runat="server" ID="lblAddAmount" AssociatedControlID="txtAddAmount" CssClass="small">
-                                                <p class="mb-0">
-                                                    Add Amount <%--₹--%>
-                                                    <span class="text-danger">*
-                                                    </span>
-                                                </p>
                                                 </asp:Label>
-                                                <asp:TextBox runat="server" ID="txtAddAmount" ClientIDMode="Static" placeholder="" CssClass="w-100 p-2 border-0" Text="0" TextMode="Number" onblur="if(this.value == ''){this.value = 0}"></asp:TextBox>
+                                                <asp:TextBox runat="server" ID="txtProfit" ClientIDMode="Static" placeholder="" CssClass="w-100 p-2 border-0 grey_1 text-secondary" Text="0" ReadOnly="true" TabIndex="-1"></asp:TextBox>
+                                            </div>
+                                        </div>
+                                       
+                                        <div class="col-12 px-1 mt-2 d-flex">
+                                            <!-- ADD AMOUNT -->
+                                            <div class="w-50">
+                                                <asp:Label runat="server" ID="lblAddAmount" AssociatedControlID="txtAddAmount" CssClass="small">
+                                                    <p class="mb-0">
+                                                        Add Amt <%--₹--%>
+                                                        <span class="text-danger">*
+                                                        </span>
+                                                    </p>
+                                                </asp:Label>
+                                                <asp:TextBox runat="server" ID="txtAddAmount" ClientIDMode="Static" placeholder="" CssClass="w-100 p-2 border" Text="0" TextMode="Number" step="any" onblur="if(this.value == ''){this.value = 0}"></asp:TextBox>
                                             </div>
                                             <!-- PAYMENT MODE -->
-                                            <div class="col-12 px-1 mt-2">
+                                            <div class="w-50">
                                                 <asp:Label runat="server" ID="lblPyament" AssociatedControlID="drpPayment" CssClass="small">
-                                                <p class="mb-0">
-                                                    Pay Mode
-                                                    <span class="text-danger">*
-                                                    </span>
-                                                </p>
+                                                    <p class="mb-0">
+                                                        Pay Mode
+                                                        <span class="text-danger">*
+                                                        </span>
+                                                    </p>
                                                 </asp:Label>
-                                                <asp:DropDownList runat="server" ID="drpPayment" CssClass="w-100 p-2 border-0" AppendDataBoundItems="true">
+                                                <asp:DropDownList runat="server" ID="drpPayment" CssClass="w-100 p-2 border" AppendDataBoundItems="true">
                                                     <asp:ListItem Value="0" Selected="True">Select</asp:ListItem>
                                                     <asp:ListItem Value="Cash">Cash</asp:ListItem>
                                                     <asp:ListItem Value="Online">Online</asp:ListItem>
                                                 </asp:DropDownList>
                                             </div>
-                                            <!-- BALANCE AMOUNT -->
-                                            <div class="col-12 px-1 mt-2">
-                                                <asp:Label runat="server" ID="lblBalance" AssociatedControlID="txtBalance" CssClass="small">
+                                        </div>
+                                        <!-- BALANCE AMOUNT -->
+                                        <div class="col-12 px-1 mt-2">
+                                            <asp:Label runat="server" ID="lblBalance" AssociatedControlID="txtBalance" CssClass="small">
                                                 <p class="mb-0">
                                                     Balance
                                                 </p>
-                                                </asp:Label>
-                                                <asp:TextBox runat="server" ID="txtBalance" ClientIDMode="Static" placeholder="Balance" CssClass="w-100 p-2 border-0 grey_1 text-secondary" Text="0" ReadOnly="true" TabIndex="-1"></asp:TextBox>
-                                            </div>
-                                            <!-- TRANSACTION HISTORY BUTTON -->
-                                            <div class="col-12 px-1 mt-2">
-                                                <a href="#" id="btnTransHistory" class="text-decoration-none" title="Transaction History ( Ctrl + T ), Kaam nahi karta abbhi" data-bs-toggle="modal" data-bs-target="#myExampleModal">
-                                                    <i class="fa fa-edit"></i>
-                                                </a>
-                                            </div>
+                                            </asp:Label>
+                                            <asp:TextBox runat="server" ID="txtBalance" ClientIDMode="Static" placeholder="Balance" CssClass="w-100 p-2 border-0 grey_1 text-secondary" Text="0" ReadOnly="true" TabIndex="-1"></asp:TextBox>
                                         </div>
+                                        <!-- TRANSACTION HISTORY BUTTON -->
+                                        <div class="col-12 px-1 mt-2">
+                                            <a href="#" id="btnTransHistory" class="text-decoration-none" title="Transaction History ( Alt + T )" data-bs-toggle="modal" data-bs-target="#myExampleModal">
+                                                <i class="fa fa-edit"></i>
+                                            </a>
+                                        </div>
+                                    </div>
                                 </ContentTemplate>
                                 <Triggers>
                                     <asp:AsyncPostBackTrigger ControlID="drpWork" EventName="SelectedIndexChanged" />
@@ -454,9 +475,8 @@
 
             <div class="row m-0">
                 <div class="col-12 px-1 mt-3">
-                    <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="me-0 py-2 px-4 shade_4 t_white border-0" OnClick="btnSave_Click" title="Ctrl + S" />
-                    <asp:Button runat="server" ID="btnBack" Text="Back" CssClass="mx-0 py-2 px-4 shade_1 t_white border-0" OnClick="btnBack_Click" />
-
+                    <asp:Button runat="server" ID="btnSave" Text="Save" CssClass="me-0 py-2 px-4 shade_4 t_white border-0" OnClick="btnSave_Click" title="Alt + S" />
+                    <asp:Button runat="server" ID="btnBack" Text="Back" CssClass="mx-0 py-2 px-4 shade_1 t_white border-0" OnClick="btnBack_Click" title="Alt + B" />
                     <asp:Label runat="server" ID="lblMessage" Text="" CssClass="ms-2"></asp:Label>
                 </div>
             </div>
@@ -468,6 +488,10 @@
             <div class="modal fade" id="myExampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Transaction History</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" data-bs-target="myExampleModal" aria-label="Close"></button>
+                        </div>
                         <div class="modal-body">
 
                             <asp:UpdatePanel runat="server" ID="updtPnlTransaction">
@@ -568,6 +592,10 @@
             calcTotal();
         });
 
+        $(document).on("input", "#txtServiceCharge, #txtFee, #txtAddAmount", function () {
+            calcTotal();
+        })
+
         // SHORT CUT KEY START
         var prm = Sys.WebForms.PageRequestManager.getInstance();
         prm.add_pageLoaded(function () {
@@ -596,57 +624,62 @@
             });
         });
 
-        // SHORT CUT KEY EDN
-        // ========================================//
+    // SHORT CUT KEY EDN
+    // ========================================//
 
-        // Mentains Balance Amount while updating Transactions
-        function calcTotal() {
-            var service_charge = parseFloat($("#txtServiceCharge").val()) || 0;
-            var total_amount_received = parseFloat($("#txtReceivedAmount").val()) || 0;
-            var add_amount = parseFloat($("#txtAddAmount").val()) || 0;
+    // Mentains Balance Amount while updating Transactions
+    function calcTotal() {
+        var service_charge = parseFloat($("#txtServiceCharge").val()) || 0;
+        var total_amount_received = parseFloat($("#txtReceivedAmount").val()) || 0;
+        var add_amount = parseFloat($("#txtAddAmount").val()) || 0;
+        var fee = parseFloat($("#txtFee").val()) || 0;
 
-            var balance = service_charge - total_amount_received - add_amount;
-            $("#txtBalance").val(balance.toFixed(2));
+        var balance = service_charge - total_amount_received - add_amount;
+        $("#txtBalance").val(balance.toFixed(2));
+
+        var profit = ((total_amount_received + add_amount) - fee);
+        $("#txtProfit").val(profit.toFixed(2));
+    }
+
+    // Bill Name wrinting in Customer Name
+    $(document).on("input", "[id$='txtBillingName']", function () {
+        var billName = $(this).val();
+        $("[id$='txtName']").val(billName);
+    });
+
+    // Run time Validation check for Amounts
+    $(document).on("input", "#txtServiceCharge, #txtFee, #txtAddAmount", function () {
+        var serviceCharge = parseFloat($("#txtServiceCharge").val()) || 0;
+        var fee = parseFloat($("#txtFee").val()) || 0;
+        var recivedAmount = parseFloat($("#txtReceivedAmount").val()) || 0;
+        var addAmount = parseFloat($("#txtAddAmount").val()) || 0;
+        var profit = parseFloat($("#txtProfit").val()) || 0;
+        var balance = parseFloat($("#txtBalance").val()) || 0;
+
+        function wrongeValue(field) {
+            field.css("backgroundColor", "var(--light_red)");
         }
 
-        // Bill Name wrinting in Customer Name
-        $(document).on("input blur", "[id$='txtBillingName']", function () {
-            var billName = $(this).val();
-            $("[id$='txtName']").val(billName);
-        });
+        function writeValue(field) {
+            field.css("backgroundColor", "white");
+        }
 
-        // Run time Validation check for Amounts
-        $(document).on("input", "#txtServiceCharge, #txtFee, #txtAddAmount", function () {
-            var serviceCharge = parseFloat($("#txtServiceCharge").val()) || 0;
-            var fee = parseFloat($("#txtFee").val()) || 0;
-            var recivedAmount = parseFloat($("#txtReceivedAmount").val()) || 0;
-            var addAmount = parseFloat($("#txtAddAmount").val()) || 0;
-            var profit = parseFloat($("#txtProfit").val()) || 0;
-            var balance = parseFloat($("#txtBalance").val()) || 0;
+        if (serviceCharge < fee) {
+            wrongeValue($(this))
+        }
+        else if (serviceCharge < (addAmount + recivedAmount)) {
+            wrongeValue($(this))
+        }
+        else {
+            $("#txtServiceCharge").css("backgroundColor", "white");
+            $("#txtFee").css("backgroundColor", "white");
+            $("#txtAddAmount").css("backgroundColor", "white");
+        }
+    });
 
-            function wrongeValue(field) {
-                field.css("backgroundColor", "var(--light_red)");
-            }
 
-            function writeValue(field) {
-                field.css("backgroundColor", "white");
-            }
-
-            if (serviceCharge < fee) {
-                wrongeValue($(this))
-            }
-            else if (serviceCharge < (addAmount + recivedAmount)) {
-                wrongeValue($(this))
-            }
-            else {
-                $("#txtServiceCharge").css("backgroundColor", "white");
-                $("#txtFee").css("backgroundColor", "white");
-                $("#txtAddAmount").css("backgroundColor", "white");
-            }
-        });
-
-        // AUTO CALCULATION FOR TRANSACTION END
-        // ========================================//
+    // AUTO CALCULATION FOR TRANSACTION END
+    // ========================================//
 
     </script>
     <!-- SCRIPT END -->

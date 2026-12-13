@@ -32,7 +32,7 @@
                 <asp:UpdatePanel runat="server" ID="updtPnl">
                     <ContentTemplate>
                         <div class="table table-responsive">
-                            <asp:GridView runat="server" ID="gvWork" DataKeyNames="work_master_id" AutoGenerateColumns="false" CssClass="w-100 text-nowrap small" AlternatingRowStyle-CssClass="grey_1 " OnRowEditing="gvWork_RowEditing"
+                            <asp:GridView runat="server" ID="gvWork" DataKeyNames="work_master_id, work" AutoGenerateColumns="false" CssClass="w-100 text-nowrap small" AlternatingRowStyle-CssClass="grey_1 " OnRowEditing="gvWork_RowEditing"
                                 OnRowCancelingEdit="gvWork_RowCancelingEdit" OnRowUpdating="gvWork_RowUpdating" OnRowDeleting="gvWork_RowDeleting">
                                 <Columns>
 

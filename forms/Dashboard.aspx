@@ -80,7 +80,7 @@
                             <p class="mb-0">
                                 Total
                             </p>
-                            <asp:Label runat="server" ID="lblProfile" CssClass="fw-bold" style="color: var(--light_green);"></asp:Label>
+                            <asp:Label runat="server" ID="lblProfile" CssClass="fw-bold" Style="color: var(--light_green);"></asp:Label>
                         </div>
                     </div>
                 </div>
@@ -109,7 +109,7 @@
                             <p class="mb-0">
                                 Total
                             </p>
-                            <asp:Label runat="server" ID="lblBalance" CssClass="fw-bold" style="color: var(--light_yellow);"></asp:Label>
+                            <asp:Label runat="server" ID="lblBalance" CssClass="fw-bold" Style="color: var(--light_yellow);"></asp:Label>
                         </div>
                     </div>
                 </div>
@@ -138,7 +138,7 @@
                             <p class="mb-0">
                                 Total
                             </p>
-                            <asp:Label runat="server" ID="lblExpence" CssClass="fw-bold" style="color: var(--light_red);"></asp:Label>
+                            <asp:Label runat="server" ID="lblExpence" CssClass="fw-bold" Style="color: var(--light_red);"></asp:Label>
                         </div>
                     </div>
                 </div>
@@ -149,14 +149,14 @@
             <div class="row pt-3 mx-0">
                 <div class="col-md-6 px-0 pt-3">
                     <div style="height: 40vh; width: 100%;">
-                        <canvas id="myLineChart"></canvas>
+                        <canvas id="profitChart"></canvas>
                     </div>
                 </div>
                 <div class="col-md-6 px-0 pt-3">
                     <div style="height: 40vh; width: 100%;">
                         <canvas id="dailyExpenseChart"></canvas>
                     </div>
-                </div>          
+                </div>
             </div>
             <!-- TOP WORKS GRAPH -->
             <div class="row pt-3 mx-0">
@@ -167,7 +167,7 @@
                 </div>
                 <div class="col-md-6 px-0 pt-3">
                     <div style="height: 40vh; width: 100%;">
-                        <canvas id=""></canvas>
+                        <canvas id="myLineChart"></canvas>
                     </div>
                 </div>
             </div>
@@ -176,13 +176,25 @@
             <div class="modal fade" id="modalBalance" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-xl modal-dialog-centered">
                     <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Balance Records</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" data-bs-target="modalBalance" aria-label="Close"></button>
+                        </div>
                         <div class="modal-body">
                             <div class="table table-responsive mb-0">
                                 <asp:GridView runat="server" ID="gvBalance" AutoGenerateColumns="false" CssClass="w-100 text-nowrap small" AlternatingRowStyle-CssClass="grey_1"
                                     DataKeyNames="customer_id, work_id, work_master_id, status_master_id">
                                     <Columns>
 
-                                        <asp:TemplateField HeaderText="Edit" HeaderStyle-CssClass="t_white shade_2 p-2">
+                                        <asp:TemplateField HeaderText="Sr." HeaderStyle-CssClass="t_white shade_2 p-2">
+                                            <ItemTemplate>
+                                                <div class="w-100 p-2">
+                                                    <%# Container.DataItemIndex + 1 %>
+                                                </div>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+
+                                        <%-- <asp:TemplateField HeaderText="Edit" HeaderStyle-CssClass="t_white shade_2 p-2">
                                             <ItemTemplate>
                                                 <div class="w-100 d-flex align-items-center">
                                                     <asp:LinkButton ID="btnEdit" runat="server" CommandName="Edit" CssClass="text-primary d-block p-2" title="Edit"> <!-- btn btn-sm btn-primary -->
@@ -207,11 +219,11 @@
                                                 </div>
                                             </EditItemTemplate>
 
-                                        </asp:TemplateField>
+                                        </asp:TemplateField>--%>
 
                                         <asp:TemplateField HeaderText="Name" HeaderStyle-CssClass="t_white shade_2 p-2">
                                             <ItemTemplate>
-                                                <div class="w-100">
+                                                <div class="w-100 p-2">
                                                     <a href='frmWorkEntry.aspx?bill_id=<%# Eval("bill_id") %>&c_id=<%# Eval("customer_id") %>&cw_id=<%# Eval("work_id") %>&from=dashboard.aspx' class="text-decoration-none" title="Edit Mode">
                                                         <%# Eval("name") %>
                                                     </a>
@@ -259,7 +271,7 @@
                                             </EditItemTemplate>
                                         </asp:TemplateField>
 
-                                        <asp:TemplateField HeaderText="Service Charge" HeaderStyle-CssClass="t_white shade_2 p-2">
+                                        <asp:TemplateField HeaderText="Serv Chg" HeaderStyle-CssClass="t_white shade_2 p-2">
                                             <ItemTemplate>
                                                 <div class="w-100">
                                                     <%# Eval("total_amount") %>
@@ -270,15 +282,23 @@
                                             </EditItemTemplate>
                                         </asp:TemplateField>
 
-                                        <asp:TemplateField HeaderText="Received Amount" HeaderStyle-CssClass="t_white shade_2 p-2">
+                                        <asp:TemplateField HeaderText="Bal Amt" HeaderStyle-CssClass="t_white shade_2 p-2">
                                             <ItemTemplate>
                                                 <div class="w-100">
-                                                    <%# Eval("received_amount") %>
+                                                    <%# Eval("balance_amount") %>
                                                 </div>
                                             </ItemTemplate>
                                             <%--<edititemtemplate>
                                             <asp:TextBox runat="server" ID="txtBalance" CssClass="w-100 p-2 border-0" Text='<%# Bind("received_amount") %>' placeholder="Balance" />
                                         </edititemtemplate>--%>
+                                        </asp:TemplateField>
+
+                                        <asp:TemplateField HeaderText="Agent" HeaderStyle-CssClass="t_white shade_2 p-2">
+                                            <ItemTemplate>
+                                                <div class="w-100">
+                                                    <%# Eval("agent_name") %>
+                                                </div>
+                                            </ItemTemplate>
                                         </asp:TemplateField>
 
                                         <asp:TemplateField HeaderText="Created Date" HeaderStyle-CssClass="t_white shade_2 p-2">

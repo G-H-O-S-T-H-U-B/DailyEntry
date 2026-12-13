@@ -4,6 +4,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
+using System.Web.Hosting;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using Dokaan.commanClass;
@@ -176,6 +177,7 @@ namespace Dokaan.forms
             {
                 // Get Primary Key (VERY IMPORTANT)
                 long wm_id = Convert.ToInt64(gvWork.DataKeys[e.RowIndex].Value);
+                string work = gvWork.DataKeys[e.RowIndex][1].ToString();
 
                 using (SqlConnection con = new SqlConnection(conStr))
                 {
@@ -188,8 +190,11 @@ namespace Dokaan.forms
 
                         con.Open();
                         int success = cmd.ExecuteNonQuery();
+
                         if (success > 0)
                         {
+                            string filePath = HostingEnvironment.MapPath("~/Works/" + work);
+                            commanCode.deleteFolderIfEmpty(filePath);
                             lblMessage.Text = "Successfully Deleted";
                         }
                         else

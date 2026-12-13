@@ -56,6 +56,7 @@ namespace Dokaan.forms
             {
                 if (!IsPostBack)
                 {
+                    txtDataDate.Text = DateTime.Now.ToString("yyyy-MM-dd");
                     txtExpenseAmount.Focus();
                     txtExpenseDate.Text = DateTime.Now.ToString("yyyy-MM-ddTHH:mm");
                     initDropdown();
@@ -88,9 +89,58 @@ namespace Dokaan.forms
         {
             try
             {
-                DataTable dt = commanCode.getDataTable("select * from expense order by expense_date desc");
-                gvExpense.DataSource = dt;
-                gvExpense.DataBind();
+                string date = txtDataDate.Text.Trim();
+
+                if (string.IsNullOrEmpty(date)) return;
+
+                string query = $@"select * from expense where expense_date >= '{date} 00:00' and expense_date <= ' {date} 23:59' order by expense_date desc";
+
+                DataTable dt = commanCode.getDataTable(query);
+                if (dt != null)
+                {
+                    gvExpense.DataSource = dt;
+                    gvExpense.DataBind();
+
+                    if (gvExpense.FooterRow != null)
+                    {
+
+                        decimal totalCash = 0m;
+                        decimal totalOnline = 0m;
+
+                        foreach (DataRow row in dt.Rows)
+                        {
+                            string mode = row["expense_mode"]?.ToString().Trim() ?? string.Empty;
+                            if (!decimal.TryParse(row["expense_amount"]?.ToString(), out decimal amount))
+                                continue;
+
+                            if (string.Equals(mode, "Cash", StringComparison.OrdinalIgnoreCase))
+                            {
+                                totalCash += amount;
+                            }
+                            else if (string.Equals(mode, "Online", StringComparison.OrdinalIgnoreCase))
+                            {
+                                totalOnline += amount;
+                            }
+                        }
+
+                        Label lblCash = (Label)gvExpense.FooterRow.FindControl("lblCashTotal");
+                        Label lblOnline = (Label)gvExpense.FooterRow.FindControl("lblOnlineTotal");
+                        Label lblBothTotal = (Label)gvExpense.FooterRow.FindControl("lblBothTotal");
+
+                        if (lblCash != null)
+                            lblCash.Text = totalCash.ToString("N2");
+
+                        if (lblOnline != null)
+                            lblOnline.Text = totalOnline.ToString("N2");
+
+                        if (lblBothTotal != null)
+                            lblBothTotal.Text = (totalCash + totalOnline).ToString("N2");
+                    }
+                }
+                else
+                {
+                    lblMessage.Text = "No Data found!";
+                }
             }
             catch
             {
@@ -130,6 +180,31 @@ namespace Dokaan.forms
                     if (vf.message.Contains("Date")) txtExpenseDate.Focus();
                     if (vf.message.Contains("Mode")) drpExpenseMode.Focus();
                 }
+            }
+            catch (Exception ex)
+            {
+                lblMessage.Text = ex.Message;
+            }
+        }
+
+        protected void btnBack_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Response.Redirect("workEntry.aspx");
+            }
+            catch (Exception ex)
+            {
+                lblMessage.Text = ex.Message;
+            }
+        }
+
+
+        protected void btnFilterByDate_Click(object sender, ImageClickEventArgs e)
+        {
+            try
+            {
+                initGv();
             }
             catch (Exception ex)
             {
@@ -218,18 +293,6 @@ namespace Dokaan.forms
             catch
             {
                 throw;
-            }
-        }
-
-        protected void btnBack_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                Response.Redirect("workEntry.aspx");
-            }
-            catch (Exception ex)
-            {
-                lblMessage.Text = ex.Message;
             }
         }
 

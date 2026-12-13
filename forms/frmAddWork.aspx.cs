@@ -3,11 +3,13 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.IO;
 using System.Linq;
 using System.Net.NetworkInformation;
 using System.Runtime.InteropServices.ComTypes;
 using System.Runtime.Remoting.Messaging;
 using System.Web;
+using System.Web.Hosting;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Xml.Linq;
@@ -22,7 +24,6 @@ namespace Dokaan.forms
         {
             try
             {
-
                 if (!IsPostBack)
                 {
                     string id = Request.QueryString["id"];
@@ -55,13 +56,13 @@ namespace Dokaan.forms
         {
             try
             {
-
                 string query = @"select * from work_master
                                 where work_master_id = ";
                 DataTable dt = commanCode.getDataTable(query + id);
                 if (dt.Rows.Count > 0)
                 {
                     txtWorkName.Text = dt.Rows[0]["work"].ToString();
+                    ViewState["workName"] = dt.Rows[0]["work"].ToString();
                     txtFee.Text = dt.Rows[0]["fee"].ToString();
                     txtServiceCharge.Text = dt.Rows[0]["service_charge"].ToString();
                     txtLink.Text = dt.Rows[0]["tracking_link"].ToString();
@@ -121,6 +122,11 @@ namespace Dokaan.forms
 
                             con.Open();
                             int status = cmd.ExecuteNonQuery();
+
+                            // CREATE FOLDER FOR THIS WORK 
+                            //string rootPath = HostingEnvironment.MapPath("~/Works/" + workName);
+                            //commanCode.createFolder(rootPath);
+
                             Response.Redirect("addWork.aspx");
                         }
                     }
@@ -166,6 +172,22 @@ namespace Dokaan.forms
 
                             con.Open();
                             int status = cmd.ExecuteNonQuery();
+
+                            //if(ViewState["workName"] != null)
+                            //{
+                            //    string oldPath = HostingEnvironment.MapPath("~/Works/" + ViewState["workName"].ToString());
+                            //    string newPath = HostingEnvironment.MapPath("~/Works/" + workName);
+
+                            //    if (Directory.Exists(oldPath))
+                            //    {
+                            //        commanCode.renameFolder(oldPath, newPath);
+                            //    }
+                            //    else
+                            //    {
+                            //        commanCode.createFolder(newPath);
+                            //    }
+                            //}
+
                             Response.Redirect("addWork.aspx");
                         }
                     }

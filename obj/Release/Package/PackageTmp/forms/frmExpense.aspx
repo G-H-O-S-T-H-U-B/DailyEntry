@@ -47,7 +47,7 @@
                                 </span>
                             </p>
                             </asp:Label>
-                            <asp:TextBox runat="server" ID="txtExpenseAmount" placeholder="" CssClass="w-100 p-2 border-0" Text="0" TextMode="Number"></asp:TextBox>
+                            <asp:TextBox runat="server" ID="txtExpenseAmount" placeholder="" CssClass="w-100 p-2 border-0" Text="0" TextMode="Number" step="any" onblur="if(this.value == ''){this.value = 0}"></asp:TextBox>
                         </div>
                         <div class="col-6 px-1 mt-2">
                             <asp:Label runat="server" ID="Label1" AssociatedControlID="txtExpenseDate" CssClass="small">
@@ -113,14 +113,29 @@
 
         <asp:UpdatePanel runat="server" ID="updtPnl">
             <ContentTemplate>
-                <div class="row pt-3 mx-0 border-0 border-primary">
-                    <div class="col-12 px-0 table table-responsive">
+                <div class="row pt-3 mx-0">
+                    <div class="offset-md-9 col-md-3 col-6 px-0">
+                        <asp:Panel runat="server" DefaultButton="btnFilterByDate" CssClass="d-flex">
+                            <asp:TextBox runat="server" ID="txtDataDate" TextMode="Date" CssClass="w-100 p-2 border-0"></asp:TextBox>
+                            <asp:ImageButton runat="server" ID="btnFilterByDate" ImageUrl="../assets/img/search_icon.png" Width="40" CssClass="img-fluid shade_2 p-2" OnClick="btnFilterByDate_Click" />
+                        </asp:Panel>
+                    </div>
+                    <div class="col-12 px-0 table table-responsive mt-3">
                         <asp:GridView runat="server" ID="gvExpense" AutoGenerateColumns="false" CssClass="w-100 text-nowrap small" AlternatingRowStyle-CssClass="grey_1"
                             OnRowEditing="gvExpense_RowEditing" OnRowCancelingEdit="gvExpense_RowCancelingEdit" OnRowUpdating="gvExpense_RowUpdating"
-                            OnRowDeleting="gvExpense_RowDeleting" DataKeyNames="expense_id" OnRowDataBound="gvExpense_RowDataBound">
+                            OnRowDeleting="gvExpense_RowDeleting" DataKeyNames="expense_id" OnRowDataBound="gvExpense_RowDataBound"
+                            ShowFooter="true">
                             <Columns>
 
-                                <asp:TemplateField HeaderText="Edit" HeaderStyle-CssClass="t_white shade_2 p-2">
+                                <asp:TemplateField HeaderText="Sr." HeaderStyle-CssClass="t_white shade_2 p-2" FooterStyle-CssClass="t_white shade_2 p-2">
+                                    <ItemTemplate>
+                                        <div class="w-100 p-2">
+                                            <%# Container.DataItemIndex + 1 %>
+                                        </div>
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+
+                                <asp:TemplateField HeaderText="Edit" HeaderStyle-CssClass="t_white shade_2 p-2" FooterStyle-CssClass="t_white shade_2 p-2">
                                     <ItemTemplate>
                                         <div class="w-100 d-flex align-items-center">
                                             <asp:LinkButton ID="btnEdit" runat="server" CommandName="Edit" CssClass="text-primary d-block p-2" title="Edit"> <!-- btn btn-sm btn-primary -->
@@ -147,7 +162,7 @@
 
                                 </asp:TemplateField>
 
-                                <asp:TemplateField HeaderText="Amount" HeaderStyle-CssClass="t_white shade_2 p-2">
+                                <asp:TemplateField HeaderText="Amount" HeaderStyle-CssClass="t_white shade_2 p-2" FooterStyle-CssClass="t_white shade_2 p-2">
                                     <ItemTemplate>
                                         <div class="w-100 p-2">
                                             <%# Eval("expense_amount") %>
@@ -156,11 +171,25 @@
                                     <EditItemTemplate>
                                         <asp:TextBox runat="server" ID="txtAmount" CssClass="w-100 p-2 border-0" Text='<%# Bind("expense_amount") %>' placeholder="Amount" />
                                     </EditItemTemplate>
+                                    <FooterTemplate>
+                                        <div class="fw-bold">
+                                            <div class="">
+                                                <span>Cash :&nbsp;
+                                                </span>
+                                                <asp:Label ID="lblCashTotal" runat="server" />
+                                            </div>
+                                        </div>
+                                    </FooterTemplate>
                                 </asp:TemplateField>
 
-                                <asp:TemplateField HeaderText="Ex Mode" HeaderStyle-CssClass="t_white shade_2 p-2">
+                                <asp:TemplateField HeaderText="Ex Mode" HeaderStyle-CssClass="t_white shade_2 p-2" FooterStyle-CssClass="t_white shade_2 p-2">
                                     <ItemTemplate>
-                                        <div class="w-100 p-2">
+                                        <%--<div class="w-100 p-2">
+                                            <%# Eval("expense_mode") %>
+                                        </div>--%>
+                                        <div style="font-size: 12px; font-weight: bold;" class='w-100 px-2 py-1 text-start rounded-4 
+                                            <%# Eval("expense_mode").ToString() == "Cash" ? "text-success" :
+                                            Eval("expense_mode").ToString() == "Online" ? "text-primary" : "bg-secondary text-white" %>'>
                                             <%# Eval("expense_mode") %>
                                         </div>
                                     </ItemTemplate>
@@ -170,9 +199,18 @@
                                             <asp:ListItem Value="Online">Online</asp:ListItem>
                                         </asp:DropDownList>
                                     </EditItemTemplate>
+                                    <FooterTemplate>
+                                        <div class="fw-bold">
+                                            <div class="">
+                                                <span>Online :&nbsp;
+                                                </span>
+                                                <asp:Label ID="lblOnlineTotal" runat="server" />
+                                            </div>
+                                        </div>
+                                    </FooterTemplate>
                                 </asp:TemplateField>
 
-                                <asp:TemplateField HeaderText="Reason" HeaderStyle-CssClass="t_white shade_2 p-2">
+                                <asp:TemplateField HeaderText="Reason" HeaderStyle-CssClass="t_white shade_2 p-2" FooterStyle-CssClass="t_white shade_2 p-2">
                                     <ItemTemplate>
                                         <div class="w-100 p-2">
                                             <%# Eval("reason") %>
@@ -186,7 +224,7 @@
                                     </EditItemTemplate>
                                 </asp:TemplateField>
 
-                                <asp:TemplateField HeaderText="Description" HeaderStyle-CssClass="t_white shade_2 p-2">
+                                <asp:TemplateField HeaderText="Description" HeaderStyle-CssClass="t_white shade_2 p-2" FooterStyle-CssClass="t_white shade_2 p-2">
                                     <ItemTemplate>
                                         <div class="w-100 p-2">
                                             <%# Eval("expense_description") %>
@@ -195,9 +233,18 @@
                                     <EditItemTemplate>
                                         <asp:TextBox runat="server" ID="txtDescription" CssClass="w-100 p-2 border-0" Text='<%# Bind("expense_description") %>' placeholder="Description" />
                                     </EditItemTemplate>
+                                    <FooterTemplate>
+                                        <div class="fw-bold">
+                                            <div class="">
+                                                <span>Total :&nbsp;
+                                                </span>
+                                                <asp:Label ID="lblBothTotal" runat="server" />
+                                            </div>
+                                        </div>
+                                    </FooterTemplate>
                                 </asp:TemplateField>
 
-                                <asp:TemplateField HeaderText="Expense Date" HeaderStyle-CssClass="t_white shade_2 p-2">
+                                <asp:TemplateField HeaderText="Expense Date" HeaderStyle-CssClass="t_white shade_2 p-2" FooterStyle-CssClass="t_white shade_2 p-2">
                                     <ItemTemplate>
                                         <div class="w-100 p-2">
                                             <%# Eval("expense_date", "{0:dd-MMM-yyyy hh:mm tt}") %>
@@ -227,41 +274,41 @@
 
     <script>
 
-        $(document).ready(function () {
+$(document).ready(function () {
 
-            // Custom dropsown to save new data also which is not present before
-            $("#<%=drpReason.ClientID%>").select2({
-                allowClear: false,
-                tags: true,
-                createTag: function (params) {
-                    var term = $.trim(params.term);
-                    if (term === '') {
-                        return null;
-                    }
-                    return {
-                        id: term,
-                        text: term,
-                        isNew: true // Custom flag to identify new tags
-                    };
-                }
-            });
+    // Custom dropsown to save new data also which is not present before
+    $("#<%=drpReason.ClientID%>").select2({
+        allowClear: false,
+        tags: true,
+        createTag: function (params) {
+            var term = $.trim(params.term);
+            if (term === '') {
+                return null;
+            }
+            return {
+                id: term,
+                text: term,
+                isNew: true // Custom flag to identify new tags
+            };
+        }
+    });
 
-            // SHORT CUT KEY START
-            $(window).on('keydown', function (e) {
-                // Check for Alt + S for Saving Entry
-                if ((e.altKey) && e.which === 83) {
-                    e.preventDefault();
-                    $("[id$='btnSave']").click();
-                }
-                // Check for Alt + B for Back
-                if ((e.altKey) && e.which === 66) {
-                    e.preventDefault();
-                    $("[id$='btnBack']").click();
-                }
-            });
+    // SHORT CUT KEY START
+    $(window).on('keydown', function (e) {
+        // Check for Alt + S for Saving Entry
+        if ((e.altKey) && e.which === 83) {
+            e.preventDefault();
+            $("[id$='btnSave']").click();
+        }
+        // Check for Alt + B for Back
+        if ((e.altKey) && e.which === 66) {
+            e.preventDefault();
+            $("[id$='btnBack']").click();
+        }
+    });
 
-        })
+})
 
 
-    </script>
+</script>
 </asp:Content>

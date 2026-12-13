@@ -34,7 +34,7 @@ namespace Dokaan.forms
                     message = "Select Work";
                     return false;
                 }
-                if (status == "Status")
+                if (status == "Select")
                 {
                     message = "Select Status";
                     return false;
@@ -143,7 +143,7 @@ namespace Dokaan.forms
                                 , tm.transaction_date, tm.mode from work w
                                 join transaction_master tm on w.work_id = tm.work_id
                                 where w.work_id = {cw_id}
-                                order by tm.transaction_date asc";
+                                order by tm.transaction_date desc";
             DataTable dt = commanCode.getDataTable(query);
             if (dt.Rows.Count > 0)
             {
@@ -171,6 +171,7 @@ namespace Dokaan.forms
         protected void drpBillId_SelectedIndexChanged(object sender, EventArgs e)
         {
             txtBillingName.Text = "";
+            txtName.Text = "";
 
             bool success = int.TryParse(drpBillId.SelectedItem.Text.Trim(), out int result);
 
@@ -188,6 +189,7 @@ namespace Dokaan.forms
             if (dt.Rows.Count == 1)
             {
                 txtBillingName.Text = dt.Rows[0]["bill_name"].ToString();
+                txtName.Text = dt.Rows[0]["bill_name"].ToString();
             }
 
             drpBillId.Focus();
@@ -288,6 +290,13 @@ namespace Dokaan.forms
             dr["description"] = txtDescription.Text.Trim();
             dr["agent_name"] = drpAgent.SelectedItem.Text.Trim();
 
+            //dr["fee_mode"] = drpFeeMode.SelectedValue.Trim();
+            //dr["isFeeDeducted"] = chkIsFeeDeducted.Checked;
+            //if (string.IsNullOrEmpty((string)ViewState["c_id"]))
+            //{
+            //    dr["feeDeduct_Date"] = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+            //}
+
             if (!string.IsNullOrEmpty((string)ViewState["c_id"]))
             {
                 dr["transaction_master_id"] = ViewState["cw_id"].ToString(); // To be continue
@@ -300,12 +309,12 @@ namespace Dokaan.forms
         protected DataTable makeDataTable()
         {
             DataTable dt = new DataTable();
-            if (ViewState["gvWorkRecord"] != null)
-            {
-                dt = (DataTable)ViewState["gvWorkRecord"];
-            }
-            else
-            {
+            //if (ViewState["gvWorkRecord"] != null)
+            //{
+            //    dt = (DataTable)ViewState["gvWorkRecord"];
+            //}
+            //else
+            //{
                 // BILLING - DETAIL
                 dt.Columns.Add("bill_id");
                 dt.Columns.Add("bill_name");
@@ -328,19 +337,22 @@ namespace Dokaan.forms
                 dt.Columns.Add("fee");
                 dt.Columns.Add("description");
                 dt.Columns.Add("agent_name");
+                //dt.Columns.Add("feeMode");
+                //dt.Columns.Add("isFeeDeducted");
+                //dt.Columns.Add("feeDeduct_Date");
 
                 // TRANSACTION
                 dt.Columns.Add("transaction_master_id");
                 dt.Columns.Add("mode");
                 dt.Columns.Add("transaction_amount");
                 dt.Columns.Add("transaction_date");
-            }
+            //}
 
             DataRow dr = dt.NewRow();
             updateAll(ref dr);
             dt.Rows.Add(dr);
 
-            ViewState["gvWorkRecord"] = dt;
+            //ViewState["gvWorkRecord"] = dt;
 
             return dt;
         }
@@ -452,7 +464,7 @@ namespace Dokaan.forms
                                 , tm.transaction_date, tm.mode from work w
                                 join transaction_master tm on w.work_id = tm.work_id
                                 where w.work_id = {ViewState["cw_id"].ToString()}
-                                order by tm.transaction_date asc";
+                                order by tm.transaction_date desc";
 
                 DataTable dt = commanCode.getDataTable(query);
                 gvTransaction.DataSource = dt;
@@ -479,7 +491,7 @@ namespace Dokaan.forms
                                 , tm.transaction_date, tm.mode from work w
                                 join transaction_master tm on w.work_id = tm.work_id
                                 where w.work_id = {ViewState["cw_id"].ToString()}
-                                order by tm.transaction_date asc";
+                                order by tm.transaction_date desc";
 
                 DataTable dt = commanCode.getDataTable(query);
                 gvTransaction.DataSource = dt;
@@ -513,7 +525,7 @@ namespace Dokaan.forms
                                 , tm.transaction_date, tm.mode from work w
                                 join transaction_master tm on w.work_id = tm.work_id
                                 where w.work_id = {ViewState["cw_id"].ToString()}
-                                order by tm.transaction_date asc";
+                                order by tm.transaction_date desc";
 
                 DataTable dt = commanCode.getDataTable(query);
                 gvTransaction.DataSource = dt;
@@ -543,7 +555,7 @@ namespace Dokaan.forms
                                 , tm.transaction_date, tm.mode from work w
                                 join transaction_master tm on w.work_id = tm.work_id
                                 where w.work_id = {ViewState["cw_id"].ToString()}
-                                order by tm.transaction_date asc";
+                                order by tm.transaction_date desc";
 
                 DataTable dt = commanCode.getDataTable(query);
                 gvTransaction.DataSource = dt;

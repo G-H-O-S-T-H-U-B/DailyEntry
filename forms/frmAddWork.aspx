@@ -35,7 +35,7 @@
                             Fee
                         </p>
                     </asp:Label>
-                    <asp:TextBox runat="server" ID="txtFee" placeholder="" CssClass="w-100 p-2 border-0" Text="0" TextMode="Number" onblur="if(this.value == ''){this.value = 0}"></asp:TextBox>
+                    <asp:TextBox runat="server" ID="txtFee" placeholder="" CssClass="w-100 p-2 border-0" Text="0" TextMode="Number" step="any" onblur="if(this.value == ''){this.value = 0}"></asp:TextBox>
                 </div>
                 <div class="col-4 px-1 mt-2">
                     <asp:Label runat="server" ID="Label1" AssociatedControlID="txtLink" CssClass="small">
@@ -43,7 +43,7 @@
                             Service Charge
                         </p>
                     </asp:Label>
-                    <asp:TextBox runat="server" ID="txtServiceCharge" placeholder="" CssClass="w-100 p-2 border-0" Text="0" TextMode="Number" onblur="if(this.value == ''){this.value = 0}"></asp:TextBox>
+                    <asp:TextBox runat="server" ID="txtServiceCharge" placeholder="" CssClass="w-100 p-2 border-0" Text="0" TextMode="Number" step="any" onblur="if(this.value == ''){this.value = 0}"></asp:TextBox>
                 </div>
                 <div class="col-4 px-1 mt-2">
                     <asp:Label runat="server" ID="lblLink" AssociatedControlID="txtLink" CssClass="small">

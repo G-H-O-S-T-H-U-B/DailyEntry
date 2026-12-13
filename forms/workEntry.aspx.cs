@@ -10,12 +10,13 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.Xml.Linq;
+using static Microsoft.Data.SqlClient.Internal.SqlClientEventSource;
 
 namespace Dokaan.forms
 {
     public partial class workEntry : System.Web.UI.Page
     {
-        public string mainQuery()
+        public string mainQuery(int index)
         {
             if (string.IsNullOrEmpty(txtFromDate.Text) || string.IsNullOrEmpty(txtToDate.Text))
             {
@@ -23,12 +24,52 @@ namespace Dokaan.forms
                 txtToDate.Text = DateTime.Now.ToString("yyyy-MM-dd");
             }
 
-            string mainQuery = $@"select * from vw_Entry 
+            string mainQuery = "";
+
+            if (Session["keyWord"] != null)
+            {
+                mainQuery = $@"
+                            select * from vw_Entry
+                            where 
+                                (name like '%{(string)Session["keyWord"]}%' or
+                                mobile like '%{(string)Session["keyWord"]}%' or
+                                work like '%{(string)Session["keyWord"]}%' or
+                                status like '%{(string)Session["keyWord"]}%') and
+                                (work_taken_date >= '{Convert.ToDateTime(txtFromDate.Text).ToString("yyyy-MM-dd")} 00:00' and work_taken_date <= '{Convert.ToDateTime(txtToDate.Text).ToString("yyyy-MM-dd")} 23:59')
+                            order by work_taken_date desc
+                            ";
+            }
+            else
+            {
+                mainQuery = $@"select * from vw_Entry 
                                 where work_taken_date >= '{Convert.ToDateTime(txtFromDate.Text).ToString("yyyy-MM-dd")} 00:00' 
                                     and work_taken_date <= '{Convert.ToDateTime(txtToDate.Text).ToString("yyyy-MM-dd")} 23:59'
                                 order by work_taken_date desc";
+            }
 
-            return mainQuery;
+            string gvTransactionQuery = $@"
+            select 
+                c.name,
+                w.total_amount, w.balance_amount, w.agent_name, w.work_taken_date,
+                wm.work, 
+                tm.transaction_amount, tm.mode
+            from transaction_master tm
+            join work w on tm.work_id = w.work_id
+            join work_master wm on w.work_master_id = wm.work_master_id
+            join customer c on w.customer_id = c.customer_id
+            where transaction_date >= '{Convert.ToDateTime(txtFromDate.Text).ToString("yyyy-MM-dd")} 00:00' 
+                and transaction_date <= '{Convert.ToDateTime(txtToDate.Text).ToString("yyyy-MM-dd")} 23:59'
+            order by transaction_date desc";
+
+            if (index == 0)
+            {
+                return mainQuery;
+            }
+            else
+            {
+                return gvTransactionQuery;
+            }
+
         }
 
         protected void Page_Load(object sender, EventArgs e)
@@ -37,6 +78,7 @@ namespace Dokaan.forms
             {
                 if (!IsPostBack)
                 {
+                    multiViewGV.ActiveViewIndex = 0;
                     btnAddNew.Focus();
 
                     if (Session["fromDate"] != null && Session["toDate"] != null)
@@ -50,7 +92,16 @@ namespace Dokaan.forms
                         txtToDate.Text = DateTime.Now.ToString("yyyy-MM-dd");
                     }
 
-                    gvFill(mainQuery());
+                    if (Session["keyWord"] != null)
+                    {
+                        txtSearch.Text = (string)Session["keyWord"];
+                    }
+                    else
+                    {
+                        txtSearch.Text = "";
+                    }
+
+                    gvFill(mainQuery(0));
                 }
             }
             catch (Exception ex)
@@ -80,9 +131,11 @@ namespace Dokaan.forms
                 string toDate = txtToDate.Text.Trim();
                 Session["fromDate"] = fromDate;
                 Session["toDate"] = toDate;
+                Session["keyWord"] = keyWord;
                 string query = "";
+                string gvTransactionQuery = "";
 
-                if (!string.IsNullOrEmpty(keyWord) && ( !string.IsNullOrEmpty(fromDate) && !string.IsNullOrEmpty(toDate) ))
+                if (!string.IsNullOrEmpty(keyWord) && (!string.IsNullOrEmpty(fromDate) && !string.IsNullOrEmpty(toDate)))
                 {
                     if (Convert.ToDateTime(txtFromDate.Text.Trim() + " 00:00") > Convert.ToDateTime(txtToDate.Text.Trim() + " 23:59"))
                     {
@@ -100,6 +153,19 @@ namespace Dokaan.forms
                                 status like '%{keyWord}%') and
                                 (work_taken_date >= '{fromDate} 00:00' and work_taken_date <= '{toDate} 23:59')
                             order by work_taken_date desc";
+
+                    gvTransactionQuery = $@"select 
+                                                c.name,
+                                                w.total_amount, w.balance_amount, w.agent_name, w.work_taken_date, 
+                                                wm.work, 
+                                                tm.transaction_amount, tm.mode
+                                            from transaction_master tm
+                                            join work w on tm.work_id = w.work_id
+                                            join work_master wm on w.work_master_id = wm.work_master_id
+                                            join customer c on w.customer_id = c.customer_id
+                                            where transaction_date >= '{fromDate} 00:00' 
+                                                and transaction_date <= '{toDate} 23:59'
+                                            order by transaction_date desc";
                 }
                 else if (!string.IsNullOrEmpty(fromDate) && !string.IsNullOrEmpty(toDate))
                 {
@@ -115,6 +181,19 @@ namespace Dokaan.forms
                             where 
                                 work_taken_date >= '{fromDate} 00:00' and work_taken_date <= '{toDate} 23:59'
                             order by work_taken_date desc";
+
+                    gvTransactionQuery = $@"select 
+                                                c.name,
+                                                w.total_amount, w.balance_amount, w.agent_name, w.work_taken_date,
+                                                wm.work, 
+                                                tm.transaction_amount, tm.mode
+                                            from transaction_master tm
+                                            join work w on tm.work_id = w.work_id
+                                            join work_master wm on w.work_master_id = wm.work_master_id
+                                            join customer c on w.customer_id = c.customer_id
+                                            where transaction_date >= '{fromDate} 00:00' 
+                                                and transaction_date <= '{toDate} 23:59'
+                                            order by transaction_date desc";
                 }
                 else if (!string.IsNullOrEmpty(keyWord))
                 {
@@ -130,7 +209,7 @@ namespace Dokaan.forms
                 else
                 {
                     ViewState["SearchQuery"] = null;
-                    gvFill(mainQuery());
+                    gvFill(mainQuery(0));
                     return;
                 }
 
@@ -148,6 +227,20 @@ namespace Dokaan.forms
                     gvWorkRecord.DataSource = null;
                     gvWorkRecord.DataBind();
                 }
+
+                DataTable dt2 = commanCode.getDataTable(gvTransactionQuery);
+                if (dt2.Rows.Count > 0)
+                {
+                    gvTransaction.DataSource = dt2;
+                    gvTransaction.DataBind();
+                    gvTransactionFooterCalc(dt2);
+                }
+                else
+                {
+                    lblMessage.Text = "No records found for the search keyword.";
+                    gvTransaction.DataSource = null;
+                    gvTransaction.DataBind();
+                }
             }
             catch (Exception ex)
             {
@@ -162,7 +255,7 @@ namespace Dokaan.forms
                 string fromDate = Convert.ToDateTime(txtFromDate.Text.Trim()).ToString("yyyy-MM-dd");
                 string toDate = Convert.ToDateTime(txtToDate.Text.Trim()).ToString("yyyy-MM-dd");
 
-                if(string.IsNullOrEmpty(fromDate) || string.IsNullOrEmpty(toDate))
+                if (string.IsNullOrEmpty(fromDate) || string.IsNullOrEmpty(toDate))
                 {
                     ScriptManager.RegisterStartupScript(this, GetType(), "Error Message for Date Validation", "alert('Please select both From Date and To Date.');", true);
                     return;
@@ -175,6 +268,31 @@ namespace Dokaan.forms
                 lblMessage.Text = ex.Message;
             }
         }
+
+        protected void btnWorkView_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                multiViewGV.ActiveViewIndex = 0;
+            }
+            catch (Exception ex)
+            {
+                lblMessage.Text = ex.Message;
+            }
+        }
+
+        protected void btnTransactionView_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                multiViewGV.ActiveViewIndex = 1;
+            }
+            catch (Exception ex)
+            {
+                lblMessage.Text = ex.Message;
+            }
+        }
+
         protected void btnBillId_Click(object sender, EventArgs e)
         {
             try
@@ -183,7 +301,7 @@ namespace Dokaan.forms
                 GridViewRow row = (GridViewRow)btnBillId.NamingContainer;
                 int rowIndex = row.RowIndex;
                 string bill_id = gvWorkRecord.DataKeys[rowIndex].Value.ToString();
-                
+
                 Response.Redirect($"frmWorkBill.aspx?bill_id={bill_id}");
             }
             catch (Exception ex)
@@ -237,7 +355,7 @@ namespace Dokaan.forms
                 }
                 else
                 {
-                    gvFill(mainQuery());
+                    gvFill(mainQuery(0));
                 }
 
                 GridViewRow row = gvWorkRecord.Rows[e.NewEditIndex];
@@ -265,7 +383,7 @@ namespace Dokaan.forms
                 }
                 else
                 {
-                    gvFill(mainQuery());
+                    gvFill(mainQuery(0));
                 }
             }
             catch (Exception ex)
@@ -327,7 +445,7 @@ namespace Dokaan.forms
                 }
                 else
                 {
-                    gvFill(mainQuery());
+                    gvFill(mainQuery(0));
                 }
                 commanCode.updateNotification(this.Page);
             }
@@ -363,7 +481,7 @@ namespace Dokaan.forms
                 }
                 else
                 {
-                    gvFill(mainQuery());
+                    gvFill(mainQuery(0));
                 }
                 commanCode.updateNotification(this.Page);
             }
@@ -377,33 +495,72 @@ namespace Dokaan.forms
 
         protected void gvFill(string query)
         {
-            commanCode.gvFill(gvWorkRecord, query);
-
-            if (gvWorkRecord.DataSource == null)
+            try
             {
-                lblMessage.Text = "No records for Today";
+                commanCode.gvFill(gvWorkRecord, query);
+                //commanCode.gvFill(gvTransaction, mainQuery(1));
+                DataTable dt = commanCode.getDataTable(mainQuery(1));
+                gvTransactionFooterCalc(dt);
+            }
+            catch (Exception ex)
+            {
+                lblMessage.Text = ex.Message;
             }
         }
 
-        //protected void txtDate_TextChanged(object sender, EventArgs e)
-        //{
-        //    if (string.IsNullOrEmpty(txtFromDate.Text.Trim()) || string.IsNullOrEmpty(txtToDate.Text.Trim()))
-        //    {
-        //        return;
-        //    }
+        protected void gvTransactionFooterCalc(DataTable dt)
+        {
+            try
+            {
+                gvTransaction.DataSource = dt;
+                gvTransaction.DataBind();
+                if (gvTransaction.FooterRow != null)
+                {
 
-        //    if (Convert.ToDateTime(txtFromDate.Text.Trim() + " 00:00")  > Convert.ToDateTime(txtToDate.Text.Trim() + " 23:59"))
-        //    {
-        //        txtToDate.Text = "";
-        //        txtToDate.Focus();
-        //        return;
-        //    }
+                    decimal totalCash = 0m;
+                    decimal totalOnline = 0m;
 
-        //    string query = $@"
-        //                    select * from vw_Entry
-        //                    where work_taken_date >= '{txtFromDate.Text} 00:00' and work_taken_date <= '{txtToDate.Text} 23:59'
-        //                    order by work_taken_date desc";
-        //    gvFill(query);
-        //}
+                    foreach (DataRow row in dt.Rows)
+                    {
+                        string mode = row["mode"]?.ToString().Trim() ?? string.Empty;
+                        if (!decimal.TryParse(row["transaction_amount"]?.ToString(), out decimal amount))
+                            continue;
+
+                        if (string.Equals(mode, "Cash", StringComparison.OrdinalIgnoreCase))
+                        {
+                            totalCash += amount;
+                        }
+                        else if (string.Equals(mode, "Online", StringComparison.OrdinalIgnoreCase))
+                        {
+                            totalOnline += amount;
+                        }
+                    }
+
+                    Label lblCash = (Label)gvTransaction.FooterRow.FindControl("lblCashTotal");
+                    Label lblOnline = (Label)gvTransaction.FooterRow.FindControl("lblOnlineTotal");
+                    Label lblBothTotal = (Label)gvTransaction.FooterRow.FindControl("lblBothTotal");
+
+                    if (lblCash != null)
+                        lblCash.Text = totalCash.ToString("N2");
+
+                    if (lblOnline != null)
+                        lblOnline.Text = totalOnline.ToString("N2");
+
+                    if (lblBothTotal != null)
+                        lblBothTotal.Text = (totalCash + totalOnline).ToString("N2");
+                }
+
+
+                if (gvWorkRecord.DataSource == null)
+                {
+                    lblMessage.Text = "No records for Today";
+                }
+            }
+            catch (Exception ex)
+            {
+
+            }
+        }
+
     }
 }
